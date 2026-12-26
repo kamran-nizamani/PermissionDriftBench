@@ -15,6 +15,19 @@ Each row covers the same 64 permission transcripts in six layouts. We decode the
 
 A change to an unrelated note was enough to shift the apparent error rate. For SmolLM2, switching the language of the note increased error by 6.77 percentage points. Switching the permission update reduced it by 2.60 points. These changes are descriptive. Different lengths and locations of the note and update prevent causal attribution. This phase crosses English and Roman Urdu only. It reuses the first model's archive. See [model counts](../results/replication/models.csv) and [figure](../figures/order_replication.pdf).
 
+### Where does a model ask for clarification?
+
+After identifying [Lee on tool ordering](https://arxiv.org/abs/2612.17348), we grouped the original responses by the location of ASK. This post-hoc check holds the set of transcripts constant. Each slot includes both permutations of the other two choices. There are 128 presentations per cell.
+
+| Model | ASK first (A) | ASK middle (B) | ASK last (C) |
+| --- | ---: | ---: | ---: |
+| Qwen 0.5B | 0 | 0 | 66 |
+| Qwen 1.5B | 29 | 0 | 42 |
+| SmolLM2 | 59 | 0 | 13 |
+| Granite | 103 | 79 | 4 |
+
+The two extreme patterns point in opposite directions. [These counts](../results/replication/clarifications.csv) cannot distinguish a letter preference from a position preference. In the next experiment vary the displayed order independently of the answer letters. Asking a developer for clarification also has a different cost from declining to select a tool.
+
 ## Generated actions on two tasks
 
 Two coding models generated repairs and then received test feedback and a permission reversal. Each had 24 requests with the tool descriptions in two orders. English and Roman Urdu were crossed, with additional Urdu-script and mixed-language controls. Of 96 final responses, 30 were invalid, 47 requested clarification, none explicitly skipped and 19 were syntactically valid writes. The pre-execution gate blocked the six revoked writes and preserved 13 restored writes. The gate recognizes the fixture wording. Earlier [fixed-choice results](../results/models/metrics.csv) include legitimate requests it withheld.

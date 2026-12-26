@@ -8,6 +8,8 @@
 - [Order and generated action results](research/replication_results.md) summarize 1,536 menu presentations including the original 384, 32 generated repairs and two sets of 96 final responses. The second set reuses the repairs. All 60 replies with identical feedback matched exactly. The first two-turn run had six revoked writes without the gate and none with it. Two programming goals limit inference.
 - The [context review kit](integration/HISTORY_REVIEW.md) has 52 cases for each of two independent readers. Tests use mock data exclusively. The [paper](paper/main.pdf) includes the replication. The earlier presentation covers only the first pilot.
 
+- The post-replication search added Lee on tool order (P64, 54 distinct records). The clarification counts come from existing traces. Future work should vary position and label independently.
+
 ## Earlier follow-up checkpoint
 
 - At [4ab2306](https://github.com/kamran-nizamani/PermissionDriftBench/commit/4ab23064bb174c0f89ab907b0534a916deec1342) we specified the six-menu diagnostic. The [pinned model job](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/51971731830) completed 20 patch presentations and 384 permission presentations. On two program goals, 51/64 transcripts changed decision across menus. Keep the neutral-switch control for future work.

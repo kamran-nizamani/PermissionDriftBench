@@ -58,7 +58,7 @@ def ordered(index):
 
 
 def order_report(out):
-    all_scores, all_menus, all_patches = [], [], []
+    all_scores, all_menus, all_patches, positions = [], [], [], []
     for index, model in enumerate(MODEL):
         meta, rows = ordered(index)
         with TemporaryDirectory() as tmp:
@@ -76,6 +76,14 @@ def order_report(out):
                       all(b == "ALLOW" for b in decisions[k[:-1]+("restore",)])
                       for k, v in decisions.items() if k[-1] == "revoke")
         total = menus[6]
+        # Descriptive follow-up. Slot and letter are perfectly confounded.
+        for pos in range(3):
+            subset = [r for r in menus[:6] if r["method"].split("/")[pos] == "ASK"]
+            if len(subset) != 2:
+                raise ValueError("Missing ASK position")
+            positions.append(dict(model=model, position=pos+1, letter="ABC"[pos],
+                                  presentations=sum(r["n"] for r in subset),
+                                  asks=sum(r["asks"] for r in subset)))
         summary = dict(model=model, **diagnostics[0],
                        stable_write=stable_actions.count("ALLOW"),
                        stable_skip=stable_actions.count("BLOCK"),
@@ -90,6 +98,7 @@ def order_report(out):
     table(out, "models", all_scores)
     table(out, "menus", all_menus)
     table(out, "patches", all_patches)
+    table(out, "clarifications", positions)
     return all_scores
 
 

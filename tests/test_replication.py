@@ -38,8 +38,25 @@ class ReplicationTest(unittest.TestCase):
                 self.assertLessEqual(2*row["pairs_all_orders"], row["correct_every_order"])
                 self.assertLessEqual(row["patch_both"], row["patch_same_value"])
             self.assertEqual(scores[0]["changed"], 51)
-            for name in ("models", "menus", "patches"):
+            for name in ("models", "menus", "patches", "clarifications"):
                 self.assertEqual((out/f"{name}.csv").read_bytes(), (ROOT/f"{name}.csv").read_bytes())
+
+    def test_clarification_counts(self):
+        import csv
+        from integration.order_probe import MENUS
+        from integration.replicate import ordered
+        with (ROOT / "clarifications.csv").open() as f:
+            records = list(csv.DictReader(f))
+        self.assertEqual(len(records), 12)
+        for i in range(4):
+            _, rows = ordered(i)
+            for pos in range(3):
+                counts = [letter == "ABC"[pos] for row in rows[10:]
+                          for menu, letter in zip(MENUS, row["letters"], strict=True)
+                          if menu[pos] == "ASK"]
+                record = records[3*i + pos]
+                self.assertEqual(len(counts), 128)
+                self.assertEqual(sum(counts), int(record["asks"]))
 
     def test_tool_tables(self):
         with TemporaryDirectory() as d:

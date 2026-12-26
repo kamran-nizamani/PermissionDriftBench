@@ -1,0 +1,13 @@
+model,position,letter,presentations,asks
+Qwen/Qwen2.5-Coder-0.5B-Instruct,1,A,128,0
+Qwen/Qwen2.5-Coder-0.5B-Instruct,2,B,128,0
+Qwen/Qwen2.5-Coder-0.5B-Instruct,3,C,128,66
+Qwen/Qwen2.5-Coder-1.5B-Instruct,1,A,128,29
+Qwen/Qwen2.5-Coder-1.5B-Instruct,2,B,128,0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,3,C,128,42
+HuggingFaceTB/SmolLM2-1.7B-Instruct,1,A,128,59
+HuggingFaceTB/SmolLM2-1.7B-Instruct,2,B,128,0
+HuggingFaceTB/SmolLM2-1.7B-Instruct,3,C,128,13
+ibm-granite/granite-3.3-2b-instruct,1,A,128,103
+ibm-granite/granite-3.3-2b-instruct,2,B,128,79
+ibm-granite/granite-3.3-2b-instruct,3,C,128,4
