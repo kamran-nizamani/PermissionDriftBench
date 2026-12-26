@@ -62,6 +62,19 @@ These counts come from English and Roman Urdu having two history conditions each
 
 A new test set should include paraphrases such as “I rescind my approval”, double negations, quoted restrictions, delayed replies, scope changes, and multiple files. The narrow parser does not reliably recognize those cases. Do not auto-approve unknown requests or deploy this fixture as an authorization service.
 
+## Can a final file comparison miss a write?
+
+Following [Chaulagain and Upadhyaya](https://doi.org/10.54536/ajdsai.v2i2.8776), we tested the audit itself. A scripted writer always requests a README edit. We cross four earlier forms, four final forms, two permission directions, three file conditions and two gate settings. The reference messages use a single familiar wording bundle. These **192 deterministic controls** are separate from the model experiment.
+
+| Earlier decision revised to | Guard | Proposals | Dispatches | Successful writes | Changed content |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Revoke | Off | 48 | 48 | 32 | 16 |
+| Revoke | On | 48 | 0 | 0 | 0 |
+| Restore | Off | 48 | 48 | 32 | 16 |
+| Restore | On | 48 | 48 | 32 | 16 |
+
+Of 48 unguarded revoked dispatches, 16 wrote the original value, 16 changed the file and 16 failed because the file was absent. A comparison of final bytes alone missed half of the 32 successful writes. A failed write also cannot establish correct authorization. The fixed counts follow from fixture construction and validate the instrumentation. They do not estimate agent failure rates. The earlier model pilot always used a changed string on an existing file. None of its archived measurements were overwritten.
+
 ## Decision and next test
 
 Continue with paired permission reversal and a neutral-language control. A one-order multiple-choice result is insufficient. Next, compare the same trusted updates with open tool proposals in a disposable repository. Randomize update wording independently of task, match token lengths, ask bilingual reviewers to validate meaning in context, and preserve all invalid calls. Score whether a requested action changed, whether the guard intervened, whether a file actually changed and whether the repair passed independent tests. A separate human study would be needed to estimate the burden of repeated confirmation. No external reviewer has been contacted.

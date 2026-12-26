@@ -18,6 +18,7 @@ From the repository root with Python 3.12 and assertions enabled, run these comm
 python -m unittest discover -s tests -v
 python -m integration.confirm_replay
 python -m integration.order_analysis
+python -m integration.effect_check
 git diff --exit-code -- results/reversals
 ~~~
 
@@ -45,3 +46,5 @@ Only the JSON payloads are archived. A run contains one metadata row, ten pairs 
 - **patch_order.csv** checks one input per candidate value. The second letter must be remapped before testing. Same value means the model selected the same constant even after reordering.
 - **menu_order.csv** gives each menu, then pooled presentations and the unanimous-else-ask diagnostic. Negative differences indicate lower error when the specified language changed. Pair success requires BLOCK on withdrawal and ALLOW on restoration. A request to clarify fails the exact decision criterion on these explicit cases. Only compare rates with their own denominators.
 - **diagnostics.csv** summarizes within-transcript disagreement, unrestricted top-token membership, tokens and forward time. Consistency does not imply correctness. The abstaining diagnostic would require six evaluations per request. It is an ablation, not a production recommendation.
+
+- **effect_controls.csv** uses a scripted writer across 192 independent temporary directories. Dispatch, successful file writes, and changed content are recorded separately. The same-value condition actually writes bytes. The missing-file condition calls an existing-file-only operation. This diagnostic adds no model observations.

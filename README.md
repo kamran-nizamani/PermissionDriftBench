@@ -6,7 +6,7 @@ The initial pilots use synthetic instructions. The first uses four text classifi
 
 ## Follow-up on option order and permission recovery
 
-[Read the gap assessment](research/reversal_audit.md), [results and limitations](research/reversal_results.md) and [reproduction guide](integration/REPRODUCE.md). Six records in the [supplement](research/reversal_sources.csv) expand the earlier 46-record review to 52 distinct titles. The compiled pilot paper predates this follow-up.
+[Read the gap assessment](research/reversal_audit.md), [results and limitations](research/reversal_results.md) and [reproduction guide](integration/REPRODUCE.md). Seven records in the [supplement](research/reversal_sources.csv) expand the earlier 46-record review to 53 distinct titles. The compiled pilot paper predates this follow-up.
 
 Qwen2.5-Coder-0.5B-Instruct changed its semantic answer on 51 of 64 fixed transcripts when the menu was reordered. All ten patch questions changed selected value when the candidates were swapped. The separate one-time confirmation simulator can recover a held edit after an explicit user reply. It does not automatically approve additional edits. All simulated replies are labeled in the report.
 

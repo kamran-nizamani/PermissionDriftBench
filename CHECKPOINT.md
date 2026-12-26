@@ -7,6 +7,7 @@
 - At [4ab2306](https://github.com/kamran-nizamani/PermissionDriftBench/commit/4ab23064bb174c0f89ab907b0534a916deec1342) we specified the six-menu diagnostic. The [pinned model job](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/51971731830) completed 20 patch presentations and 384 permission presentations. On two program goals, 51/64 transcripts changed decision across menus. Keep the neutral-switch control for future work.
 - At [552235d](https://github.com/kamran-nizamani/PermissionDriftBench/commit/552235df98dfae6e7a4d765ee4668140a070de45) we added six source records, a new one-time confirmation simulator and regression checks. No-response performance stayed at 42/97 valid proposals. Human approval rates are unknown.
 - [Results](research/reversal_results.md) and the [recipe](integration/REPRODUCE.md) accompany the archived decisions. The old paper and deck remain earlier snapshots. The next empirical priority is a separate, human-validated set with unconstrained tool proposals. Additional models, Urdu-script and mixed controls are still needed for the new order diagnostic.
+- A final search for permission withdrawal added P63 (53 distinct titles including the first matrix). The new deterministic audit separates dispatch, write success and changed content. The latest evidence is in the follow-up report. Check the [commit history](https://github.com/kamran-nizamani/PermissionDriftBench/commits/research/permission-reversals-v2) for the audit commit.
 
 ## Evidence and decisions
 
