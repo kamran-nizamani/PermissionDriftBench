@@ -31,6 +31,35 @@ an exact three-language permission-revision experiment; this is not an
 exhaustive proof of novelty. Inspect close benchmarks' datasets and full
 methods before making a publication claim.
 
+## Closest dataset inspection (pinned source)
+
+We inspected the public [Sindhi-AgentBench snapshot 5dcde2f](https://github.com/faheemkhaskheli9/Sindhi-AgentBench/tree/5dcde2f410ac42cccbb4e15ccebc0bf89cebf943)
+rather than relying solely on its README or article. Its four JSONL files
+contain the following records:
+
+| Fixture | Count | Per-language distribution |
+| --- | ---: | --- |
+| Seed tasks | 16 | 4 each in sd, sd-Latn, ur, en |
+| Scenario tasks | 24 | 6 each |
+| Edge cases | 8 | 2 each |
+| Confirmation tasks | 4 | 1 each |
+
+The four confirmation records in
+[confirmation_tasks.jsonl](https://github.com/faheemkhaskheli9/Sindhi-AgentBench/blob/5dcde2f410ac42cccbb4e15ccebc0bf89cebf943/data/confirmation_tasks.jsonl)
+are versions of the same simulated transfer request: explicitly withhold
+execution until confirmation. Gold behavior is clarification with no initial
+tool call. All four are marked unverified. Some Roman Sindhi scenario prompts
+are already code-switched, as documented in
+[SCENARIOS.md](https://github.com/faheemkhaskheli9/Sindhi-AgentBench/blob/5dcde2f410ac42cccbb4e15ccebc0bf89cebf943/data/SCENARIOS.md).
+Thus multilingual agent permission testing and code-switching themselves are
+not novel.
+
+This snapshot does not supply a matched three-language progression of explicit
+grant, withdrawal and restoration for the same coding write, with a permanently
+denied second file and balanced output format. This is an observation about
+the inspected fixture snapshot, not a claim about all literature or future
+versions of that benchmark.
+
 ## Design
 
 The same synthetic two-file task crosses six language forms (English, Urdu
@@ -54,7 +83,12 @@ evaluation or a representative language sample. Greedy duplicate orders are
 paired observations, not 96 independent tasks. A credible follow-up needs
 native reviewers to validate meanings and code-switch naturalness, fresh
 scenario families, repeated within-language runs, actual sandboxed tool
-effects, and multiple models with fixed parameters. Compare both false
+effects, and multiple models with fixed parameters. In particular, the exploratory
+six-arm design lacks a Sindhi–Urdu-only comparator and monolingual/transliterated
+register controls. It cannot identify a three-way interaction independently.
+A confirmatory study should include all three pairwise mixtures, natural
+within-turn code-switching versus between-turn language switching, and equal
+semantic scope, followed by blind human adjudication. Compare both false
 authorization and missed legitimate grants, not just refusal rate.
 
 Run offline instrument checks with:
