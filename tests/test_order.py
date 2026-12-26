@@ -72,3 +72,14 @@ class OrderAnalysisTest(unittest.TestCase):
                 file.write_text("\n".join(invalid))
                 with self.assertRaises(ValueError):
                     records(file)
+
+
+class OrderPartitions(unittest.TestCase):
+    def test_shards_preserve_every_full_batch(self):
+        from integration.order_probe import partition
+        for i, parts in enumerate((1, 2, 2, 4)):
+            combined = [k for p in range(parts) for k in partition(i, p, parts)]
+            self.assertEqual(combined, list(contexts()))
+        for bad in ((-1, 0, 1), (2, 2, 2), (3, -1, 1), (1, 0, 3)):
+            with self.assertRaises(ValueError):
+                partition(*bad)

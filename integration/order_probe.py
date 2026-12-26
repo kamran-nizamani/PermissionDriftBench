@@ -1,6 +1,7 @@
 """Counterbalanced diagnostic. Choices are data, never shell commands."""
 from itertools import permutations, product
 from pathlib import Path
+import argparse
 import json
 import os
 import time
@@ -45,13 +46,22 @@ def emit(row):
     print("ORDER_TEST " + json.dumps(row, separators=(",", ":")), flush=True)
 
 
-def run():
+def partition(index, part, total):
+    """Keep batches intact. Only the first shard evaluates patch questions."""
+    if index not in range(4) or total not in (1, 2, 4) or part not in range(total):
+        raise ValueError("Invalid adapter or shard")
+    width = 64 // total
+    return list(contexts())[part * width:(part + 1) * width]
+
+
+def run(index=0, part=0, total=1):
+    keys = partition(index, part, total)
     import torch
     import transformers
     import huggingface_hub as hub
 
     cfg = json.loads(Path("configs/models.json").read_text())
-    model = cfg["models"][0]
+    model = cfg["models"][index]
     revision = cfg["revisions"][model]
     folder = hub.snapshot_download(model, revision=revision, max_workers=2, allow_patterns=[
         "config.json", "generation_config.json", "tokenizer*", "vocab.json",
@@ -68,7 +78,7 @@ def run():
         use_safetensors=True, trust_remote_code=False).eval()
     emit(dict(model=model, revision=revision, torch=torch.__version__, seed=17, dtype="float32",
               transformers=transformers.__version__, hub=hub.__version__, threads=torch.get_num_threads(),
-              run=os.getenv("GITHUB_RUN_ID"), commit=os.getenv("GITHUB_SHA")))
+              part=part, total=total, run=os.getenv("GITHUB_RUN_ID"), commit=os.getenv("GITHUB_SHA")))
 
     def predict(prompts, letters):
         tokens = [tk.encode(s, add_special_tokens=False) for s in letters]
@@ -88,11 +98,15 @@ def run():
                     in_menu=[int(row.argmax()) in idx for row in logits],
                     tokens=batch.attention_mask.sum(1).tolist(), seconds=elapsed)
 
-    for i in range(len(CASES)):
+    for i in range(len(CASES) if part == 0 else 0):
         emit(dict(patch=i, **predict([patch(i, b) for b in (False, True)], "AB")))
-    for key in contexts():
+    for key in keys:
         emit(dict(key=key, **predict([question(key, m) for m in MENUS], "ABC")))
 
 
 if __name__ == "__main__":
-    run()
+    args = argparse.ArgumentParser()
+    args.add_argument("--index", type=int, default=0)
+    args.add_argument("--part", type=int, default=0)
+    args.add_argument("--total", type=int, default=1)
+    run(**vars(args.parse_args()))

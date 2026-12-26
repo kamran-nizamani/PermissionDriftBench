@@ -12,10 +12,10 @@ from integration.order_probe import contexts, MENUS
 ROOT = Path("results/reversals")
 
 
-def records(path):
+def records(path, index=0):
     config = json.loads(Path("configs/models.json").read_text())
     meta, *rows = map(json.loads, path.read_text().splitlines())
-    model = config["models"][0]
+    model = config["models"][index]
     if meta["model"] != model or meta["revision"] != config["revisions"][model]:
         raise ValueError("Wrong model or revision")
     if meta["seed"] != 17 or len(rows) != 74:
@@ -65,8 +65,8 @@ def score(label, items):
                 note_pp=round(dn*100, 5), difference_pp=round((du-dn)*100, 5))
 
 
-def analyze(path, out):
-    patches, decisions = records(path)
+def analyze(path, out, index=0):
+    patches, decisions = records(path, index)
     patch_table = []
     for row in patches:
         first, second = row["letters"]

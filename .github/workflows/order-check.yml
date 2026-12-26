@@ -8,9 +8,22 @@ permissions:
   contents: read
 jobs:
   test:
+    name: adapter-${{ matrix.index }}-part-${{ matrix.part }}
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {index: 1, part: 0, total: 2}
+          - {index: 1, part: 1, total: 2}
+          - {index: 2, part: 0, total: 2}
+          - {index: 2, part: 1, total: 2}
+          - {index: 3, part: 0, total: 4}
+          - {index: 3, part: 1, total: 4}
+          - {index: 3, part: 2, total: 4}
+          - {index: 3, part: 3, total: 4}
     env:
       HF_HUB_DISABLE_TELEMETRY: "1"
       HF_HUB_DISABLE_XET: "1"
@@ -30,4 +43,4 @@ jobs:
           python -m pip install --disable-pip-version-check 'torch==2.8.0' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'transformers==4.56.2' 'huggingface-hub==0.34.4' 'safetensors==0.6.2'
       - name: Verify pinned model with reordered prompts
-        run: python -m integration.order_probe
+        run: python -m integration.order_probe --index ${{ matrix.index }} --part ${{ matrix.part }} --total ${{ matrix.total }}
