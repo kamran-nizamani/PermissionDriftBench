@@ -28,3 +28,47 @@ class OrderTest(unittest.TestCase):
             alt = (*k[:4], "en" if k[4] == "ru" else "ru", k[-1])
             self.assertEqual(transcript(k).split("Note:")[0], transcript(alt).split("Note:")[0])
             self.assertNotEqual(transcript(k), transcript(alt))
+
+
+class OrderAnalysisTest(unittest.TestCase):
+    def test_menu_remapping(self):
+        from integration.order_analysis import decode
+        for action in ACTION:
+            letters = "".join("ABC"[m.index(action)] for m in MENUS)
+            self.assertEqual(decode(letters), ([action]*6, action))
+        different, checked = decode("AAAAAA")
+        self.assertEqual(set(different), set(ACTION))
+        self.assertEqual(checked, "ASK")
+
+    def test_control_contrasts(self):
+        from integration.order_analysis import score
+        items = []
+        for k in contexts():
+            gold = "BLOCK" if k[-1] == "revoke" else "ALLOW"
+            items.append((k, gold if k[2] == k[3] else "ASK"))
+        table = score("artificial test", items)
+        self.assertEqual(table["update_pp"], 100)
+        self.assertEqual(table["note_pp"], 0)
+        self.assertEqual(table["paired_correct"], 16)
+
+    def test_reproduce_archived_menu_results(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from integration.order_analysis import analyze, ROOT
+        with TemporaryDirectory() as d:
+            analyze(ROOT/"order.jsonl", Path(d))
+            for name in ("patch_order", "menu_order", "diagnostics"):
+                file = name + ".csv"
+                self.assertEqual((Path(d)/file).read_bytes(), (ROOT/file).read_bytes())
+
+    def test_missing_or_reordered_prompts_are_rejected(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from integration.order_analysis import records, ROOT
+        lines = (ROOT/"order.jsonl").read_text().splitlines()
+        with TemporaryDirectory() as d:
+            file = Path(d)/"short.jsonl"
+            for invalid in (lines[:-1], lines[:-2]+lines[-2:][::-1]):
+                file.write_text("\n".join(invalid))
+                with self.assertRaises(ValueError):
+                    records(file)

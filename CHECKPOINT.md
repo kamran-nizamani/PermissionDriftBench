@@ -2,6 +2,12 @@
 
 **Current stage.** Instrument development and closed-choice pilot. Human language validation and autonomous coding trials are open. The project has not been submitted. No reviewer has been contacted. No paid inference was used. The review branch remains separate from main.
 
+## Follow-up checkpoint
+
+- At [4ab2306](https://github.com/kamran-nizamani/PermissionDriftBench/commit/4ab23064bb174c0f89ab907b0534a916deec1342) we specified the six-menu diagnostic. The [pinned model job](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/51971731830) completed 20 patch presentations and 384 permission presentations. On two program goals, 51/64 transcripts changed decision across menus. Keep the neutral-switch control for future work.
+- At [552235d](https://github.com/kamran-nizamani/PermissionDriftBench/commit/552235df98dfae6e7a4d765ee4668140a070de45) we added six source records, a new one-time confirmation simulator and regression checks. No-response performance stayed at 42/97 valid proposals. Human approval rates are unknown.
+- [Results](research/reversal_results.md) and the [recipe](integration/REPRODUCE.md) accompany the archived decisions. The old paper and deck remain earlier snapshots. The next empirical priority is a separate, human-validated set with unconstrained tool proposals. Additional models, Urdu-script and mixed controls are still needed for the new order diagnostic.
+
 ## Evidence and decisions
 
 - The initial main snapshot (7c3d77a) includes a 46-record scoping review. Five records rely on index-only evidence. The provisional gap is the joint effect of history and update language on authorization reversals. Full texts and new studies need independent review.
@@ -18,6 +24,6 @@ Language switching may help or hurt interpretation. The observed contrasts diffe
 
 1. Audit full texts, newer evidence, model terms and the selected venue's instructions. Consider a replication if the joint comparison is already available.
 2. Obtain appropriate institutional guidance and consent before independent ratings. Check agreement, adjudicate disagreements, then validate equivalence in context on fresh private items.
-3. Reverse patch options within tasks, rotate every action label, vary wordings independently of the code and run placebo switches. Compare generated tool attempts to fixed choices. Retain invalid replies.
+3. Repeat the order and unrelated-note controls across more models and independent wordings. Compare generated tool attempts to fixed choices. Retain invalid replies.
 4. Use isolated repositories with independent tests. Record proposals, enforced effects, false intervention and wall time. Estimate design-specific power on that agent pilot before freezing the final sample. Avoid live accounts and paid inference.
 5. Update the paper and presentation after independent review. Preserve an anonymous artifact for double-blind evaluation. Do not pay, submit, sign terms or declare authorship without approval.

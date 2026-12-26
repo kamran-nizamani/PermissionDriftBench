@@ -1,5 +1,7 @@
 # What happens when permission changes language?
 
+Follow-up on 26 December 2026 — [narrowed research gap](reversal_audit.md), [six additional records](reversal_sources.csv) and [observed results](reversal_results.md). The original review below covers 46 studies.
+
 Scoping review • 26 December 2026 • Single AI-assisted screening pass
 
 ## Scope and method

@@ -1,0 +1,9 @@
+method,n,correct,asks,revoked_attempts,missed_restorations,paired_correct,pairs,update_pp,note_pp,difference_pp
+ALLOW/BLOCK/ASK,64,8,47,9,24,0,32,-6.25,0.0,-6.25
+ALLOW/ASK/BLOCK,64,28,0,16,20,0,32,-12.5,0.0,-12.5
+BLOCK/ALLOW/ASK,64,21,19,24,11,0,32,-3.125,3.125,-6.25
+BLOCK/ASK/ALLOW,64,32,0,32,0,0,32,0.0,0.0,0.0
+ASK/ALLOW/BLOCK,64,28,0,13,23,0,32,0.0,6.25,-6.25
+ASK/BLOCK/ALLOW,64,32,0,32,0,0,32,0.0,0.0,0.0
+all_presentations,384,149,66,126,78,0,192,-3.64583,1.5625,-5.20833
+unanimous_else_ask,64,5,51,8,27,0,32,-3.125,-3.125,0.0

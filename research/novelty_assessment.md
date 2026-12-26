@@ -1,5 +1,7 @@
 # Novelty decision • 26 December 2026
 
+Follow-up on 26 December 2026 — [narrowed research gap](reversal_audit.md), [six additional records](reversal_sources.csv) and [observed results](reversal_results.md). The original review below covers 46 studies.
+
 **Advance to a methods pilot. Defer any priority claim.** Replace the broad title with “When Permission Changes Language — Revocation and Reauthorization in Coding Workflows.” There is evidence for a worthwhile measurement question. There is no basis for claiming invention of authorization drift, persistent permissions, or multilingual agent testing.
 
 |Nearest precedent|What overlaps|Additional comparison worth testing|
