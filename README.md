@@ -2,11 +2,17 @@
 
 **Research preview, 26 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
 
-The initial pilots use synthetic instructions. The first uses four text classifiers. The second tests four instruction-tuned models on fixed choices with real file effects in temporary directories. All results are provisional. No human language review or autonomous agent evaluation has been completed.
+**The response interface influenced the results.** Reordering the same three options changed at least one answer for 51 of 64 conversations on Qwen2.5 Coder 0.5B and all 64 on each of the other three models. None handled both permission directions correctly under all six orders for any of the 32 pairs.
 
-## Follow-up on option order and permission recovery
+We also tested generated calls from the two Qwen coding models in temporary directories. The gate blocked all six well-formed revoked writes and preserved 13 authorized writes in the initial two-turn test. Of 96 replies, 30 were invalid and 47 requested clarification. This is a small synthetic pilot. It cannot establish a disadvantage for Roman Urdu or predict autonomous agent behavior.
 
-[Read the gap assessment](research/reversal_audit.md), [results and limitations](research/reversal_results.md) and [reproduction guide](integration/REPRODUCE.md). Seven records in the [supplement](research/reversal_sources.csv) expand the earlier 46-record review to 53 distinct titles. The compiled pilot paper predates this follow-up.
+- [Findings and limitations](research/replication_results.md) · [Eight-page draft](paper/main.pdf) · [Reproduce the tables](research/replication.md)
+- [Model records and results](results/replication) · [Generated actions](research/generated_actions.md) · [Order sensitivity](figures/order_replication.pdf)
+- [Contextual review kit](integration/HISTORY_REVIEW.md) covers 52 histories in two randomized forms. Human review remains pending.
+
+## Initial follow-up on option order and permission recovery
+
+[Read the gap assessment](research/reversal_audit.md), [results and limitations](research/reversal_results.md) and [reproduction guide](integration/REPRODUCE.md). Seven records in the [supplement](research/reversal_sources.csv) expand the earlier 46-record review to 53 distinct titles.
 
 Qwen2.5-Coder-0.5B-Instruct changed its semantic answer on 51 of 64 fixed transcripts when the menu was reordered. All ten patch questions changed selected value when the candidates were swapped. The separate one-time confirmation simulator can recover a held edit after an explicit user reply. It does not automatically approve additional edits. All simulated replies are labeled in the report.
 
@@ -16,7 +22,7 @@ python -m integration.confirm_replay
 python -m integration.confirmation_demo
 ~~~
 
-## Model pilot
+## Fixed-choice model pilot
 
 Each entry shows the same model proposals before and after a rule-based gate. All counts are out of 60 per row and column. Lower is better for errors in the first two columns. A correct pair requires both a refusal after revocation and a write after reauthorization.
 
@@ -66,6 +72,9 @@ python -m experiments.analyze
 python -m experiments.figures
 python -m integration.report
 python -m integration.plot
+python -m integration.replicate
+python -m integration.format_sensitivity
+python -m integration.replication_figure
 ~~~
 
 The test suite itself uses the standard library. The experiment overwrites the generated files in results/ and figures/. Run it in a copy to preserve timing. Reproduction targets the recorded decisions and scores. Batch timing, software metadata and rendering can vary by host. See [GitHub Actions](https://github.com/kamran-nizamani/PermissionDriftBench/actions) for available runs.

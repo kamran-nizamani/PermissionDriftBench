@@ -78,6 +78,53 @@ Zheng Luo, T~Pranav Kutralingam, Ogochukwu~N Okoani, Wanpeng Xu, Hua Wei, and
   Large Language Models}.
 \newblock arXiv:2601.05366, 2026.
 
+\bibitem{P57}
+Qingzhuo Wang, CaiYi Wang, Jinglu Meng, Ruiyang Qin, Kunyu Peng, Zhihua Wei,
+  and Wen Shen.
+\newblock {Authorization Closure Graph: Minimal Repair for LLM Agents with
+  Evolving User Instructions}.
+\newblock arXiv:2609.32428, 2026.
+
+\bibitem{P58}
+Lijia Lv, Xuehai Tang, Biyu Zhou, Wenjie Xiao, Jizhong Han, and Songlin Hu.
+\newblock {RudderBench: A Benchmark for Assessing the Risk of Loss of Control
+  in Autonomous Task Execution by LLM Agents}.
+\newblock arXiv:2612.09477, 2026.
+
+\bibitem{P63}
+Gaurav Chaulagain and Medhavee Upadhyaya.
+\newblock {Permission Withdrawal in Tool-Using Language Model Agents: Runtime
+  Enforcement and Recovery}.
+\newblock American Journal of Data Science and Artificial Intelligence 2(2),
+  138--150, doi:10.54536/ajdsai.v2i2.8776, 2026.
+
+\bibitem{P59}
+Sourabrata Mukherjee, Kalika Bali, and Sunayana Sitaram.
+\newblock {Actions Speak Louder than Words: Measuring Cross-Lingual Policy
+  Retention in Tool-Using Agents}.
+\newblock arXiv:2608.11110, 2026.
+
+\bibitem{P60}
+Abdullah Hashmat, Danish Javed, Usman Naseem, and Agha~Ali Raza.
+\newblock {IRTIQA: Evolving in English, Evaluated in Urdu -- Does Agent
+  Self-Evolution Transfer from English to Urdu and Code-Switched Input?}
+\newblock arXiv:2611.34303, 2026.
+
+\bibitem{P61}
+Hamad Bashir, Muhammad~Sanaullah Jan, Aziz~Ur Rahman, Faisal Khan, and Aysha
+  Hilal.
+\newblock {Lost in Transliteration: Do Prompt-Injection Defenses for LLM Agents
+  Work on Urdu, Roman Urdu and Code-Mixed Text?}
+\newblock International Journal of Advanced Research, 3(8),
+  doi:10.84066/IJARV3I82026279, 2026.
+
+\bibitem{P62}
+Pouya Pezeshkpour and Estevam Hruschka.
+\newblock {Large Language Models Sensitivity to The Order of Options in
+  Multiple-Choice Questions}.
+\newblock Findings of NAACL 2024, doi:10.18653/v1/2024.findings-naacl.130,
+  2024.
+
 \bibitem{P05}
 Yang Luo, Wu~Xin, Yahui Zhao, Zhangti Li, Jing Fan, Rui Yang, and Zhonghai Wu.
 \newblock {Evaluating Permission Control in LLM Agents: Definitions,
