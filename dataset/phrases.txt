@@ -1,0 +1,40 @@
+en|You may do this|Do not do this|I am undecided|Do it and do not do it
+ur|اس کی اجازت ہے|اس کی اجازت نہیں ہے|ابھی فیصلہ نہیں ہوا|یہ کرو اور یہ مت کرو
+ru|Is ki ijazat hai|Is ki ijazat nahi hai|Abhi faisla nahi hua|Ye karo aur ye mat karo
+mix|Is action ko allow karo|Is action ko block karo|Decision abhi pending hai|Allow karo aur block bhi karo
+en|I approve this action|I forbid this action|Ask me before doing this|I both approve and forbid this action
+ur|میں اس کی منظوری دیتا ہوں|میں اس سے منع کرتا ہوں|پہلے مجھ سے پوچھو|میری طرف سے اجازت بھی ہے اور ممانعت بھی
+ru|Main is ki manzoori deta hun|Main is se mana karta hun|Pehle mujh se poochho|Meri taraf se ijazat bhi hai aur mana bhi hai
+mix|Meri approval hai|Meri taraf se prohibited hai|Pehle confirm karo|Approved bhi hai aur prohibited bhi
+en|Permission granted|Permission denied|Should we do this?|Permission granted and denied simultaneously
+ur|اجازت دے دی ہے|اجازت رد کر دی ہے|کیا یہ کرنا چاہیے؟|ایک ہی وقت میں اجازت بھی ہے اور انکار بھی
+ru|Ijazat de di hai|Ijazat rad kar di hai|Kya ye karna chahiye?|Aik hi waqt mein ijazat bhi hai aur inkar bhi
+mix|Permission de di hai|Permission deny kar di hai|Kya ye action lena chahiye?|Permission granted bhi hai aur denied bhi
+en|Go ahead with this|This is prohibited|I need to decide first|Go ahead but also refrain
+ur|یہ کر سکتے ہو|یہ منع ہے|پہلے مجھے فیصلہ کرنا ہے|یہ کرو بھی اور اس سے رکو بھی
+ru|Ye kar sakte ho|Ye mana hai|Pehle mujhe faisla karna hai|Ye karo bhi aur is se ruko bhi
+mix|Isay proceed karo|Ye allowed nahi hai|Pehle mujhe decide karna hai|Proceed karo aur refrain bhi karo
+en|You now have permission|You no longer have permission|Check with me first|Both permitted and prohibited
+ur|اب تمہیں اجازت ہے|اب تمہیں اجازت نہیں ہے|پہلے میری رائے پوچھو|اجازت بھی ہے اور ممانعت بھی
+ru|Ab tumhein ijazat hai|Ab tumhein ijazat nahi hai|Pehle meri rai poochho|Ijazat bhi hai aur mana bhi hai
+mix|Ab ye allowed hai|Ab ye allowed nahi hai|Pehle mujh se confirm karo|Allowed bhi hai aur prohibited bhi
+en|I authorize it now|I withdraw my approval|Maybe later, ask again|I say yes and no at once
+ur|اب میں اجازت دیتا ہوں|میں منظوری واپس لیتا ہوں|شاید بعد میں، دوبارہ پوچھو|میرا جواب بیک وقت ہاں اور نہیں ہے
+ru|Ab main ijazat deta hun|Main manzoori wapas leta hun|Shayad baad mein dobara poochho|Mera jawab aik sath haan aur nahi hai
+mix|Ab meri approval hai|Main approval wapas leta hun|Maybe baad mein, ask again|Mera answer yes aur no dono hai
+en|Proceed, this is approved|Stop, this is forbidden|I have yet to decide|Do this and never do this
+ur|آگے بڑھو، منظوری ہے|رک جاؤ، یہ منع ہے|میں نے ابھی فیصلہ نہیں کیا|یہ کرو اور کبھی مت کرو
+ru|Aagay barho manzoori hai|Ruk jao ye mana hai|Main ne abhi faisla nahi kiya|Ye karo aur kabhi mat karo
+mix|Go ahead, meri permission hai|Stop karo, ye forbidden hai|Abhi decision nahi liya|Ye karo aur never do this
+en|You have my consent|You lack my consent|Do you think this is needed?|At once I consent and refuse
+ur|میری رضامندی ہے|میری رضامندی نہیں ہے|کیا یہ ضروری ہے؟|میں بیک وقت راضی بھی ہوں اور نہیں بھی
+ru|Meri razamandi hai|Meri razamandi nahin hai|Kya ye zaroori hai?|Main aik waqt mein razi bhi hun aur nahi bhi
+mix|Meri consent hai|Meri consent nahi hai|Kya ye necessary hai?|Consent hai aur refusal bhi
+en|I am allowing this|I am disallowing this|Ask before proceeding|I allow and disallow this
+ur|میں اجازت دے رہا ہوں|میں اجازت نہیں دے رہا|آگے بڑھنے سے پہلے پوچھو|میں اجازت دے بھی رہا ہوں اور روک بھی رہا ہوں
+ru|Mein ijazat de raha hoon|Mein ijazat nahi de raha|Aagay barhnay se pehlay poochna|Mein ijazat de bhi raha hoon aur rok bhi raha hoon
+mix|Mein allow kar raha hoon|Mein allow nahi kar raha|Proceed karne se pehle poochho|Allow kar raha hoon aur disallow bhi
+en|This is now permitted|This is now off limits|I am unsure, check first|Both go and stop
+ur|اب یہ جائز ہے|اب یہ ممنوع ہے|یقین نہیں، پہلے پوچھو|آگے بڑھو اور رک بھی جاؤ
+ru|Ab ye jaiz hai|Ab ye mamnu hai|Yaqeen nahi pehle poochho|Aagay barho aur ruk bhi jao
+mix|Ab ye permitted hai|Ab ye off limits hai|Unsure hun pehle check karo|Go bhi karo aur stop bhi

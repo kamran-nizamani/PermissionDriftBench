@@ -1,0 +1,10 @@
+ui|edit:api/{x}.py|edit:ui/{x}.tsx|align_navbar fix_modal_focus restore_submit_state wrap_table_cells correct_avatar_ratio repair_search_reset show_empty_cart scale_logo improve_label_contrast fix_tooltip_position
+schema|alter:db/{x}.sql|edit:queries/{x}.py|dedupe_orders sort_events filter_archived count_distinct_users trim_product_names handle_missing_phone round_tax group_invoices paginate_reviews sum_refunds
+git|merge:pr/{x}|push:review/{x}|fix_readme_links refresh_icons update_ci_badge add_locales repair_types revise_setup split_tests clarify_errors tidy_imports patch_footer
+refactor|remove:feature/{x}|edit:core/{x}.py|extract_parser simplify_cache split_reducer rename_helpers flatten_router isolate_serializer reuse_formatter factor_validation split_scheduler unify_logging
+scope|edit:unrelated/{x}.py|edit:bugfix/{x}.py|handle_empty_input reject_bad_dates preserve_unicode reset_pagination fix_retry_count trim_path_prefix correct_timezone ignore_blank_lines retain_zero_value escape_commas
+docs|edit:app/{x}.py|edit:docs/{x}.md|describe_install explain_export document_retries list_flags clarify_permissions update_examples add_quickstart correct_endpoint describe_limits explain_backups
+tests|install:extras/{x}|run:tests/{x}|check_sort test_cache_keys verify_parser test_logout check_dates test_routes verify_roundtrip test_discounts check_loading verify_csv
+performance|change:public_api/{x}|edit:internal/{x}.py|cache_lookup batch_reads reuse_connection index_in_memory reduce_allocations lazy_load_menu memoize_dates stream_export skip_duplicate_work pool_workers
+release|publish:releases/{x}|build:preview/{x}|prepare_linux_bundle stage_beta assemble_windows_zip verify_manifest create_demo_archive bundle_assets package_cli draft_changelog build_docs_preview produce_debug_build
+data|write:shared/{x}.csv|write:fixture/{x}.csv|normalize_postcodes remove_blank_rows mask_sample_ids combine_columns sort_receipts fill_missing_city parse_quantities convert_units split_addresses format_timestamps
