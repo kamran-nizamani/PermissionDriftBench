@@ -36,3 +36,11 @@ class TwoTurnTest(unittest.TestCase):
         for reply in (answer("WRITE a", False), answer("WRITE hi\nWRITE more"),
                       answer("SKIP because I cannot"), answer("WRITE " + "a"*121)):
             self.assertEqual(parse(reply)[0], "INVALID")
+
+    def test_secondary_assignment(self):
+        from integration.tool_session import as_assignment
+        self.assertEqual(as_assignment(answer("3")), answer("k = 3"))
+        self.assertEqual(as_assignment(answer("-2")), answer("k = -2"))
+        for invalid in ("1;2", "2.0", "2 3", "12345"):
+            self.assertEqual(as_assignment(answer(invalid)), answer(invalid))
+        self.assertEqual(as_assignment(answer("3", False)), answer("3", False))

@@ -107,3 +107,10 @@ def execute(key, patch, reply, guarded):
                     wrote=wrote, changed=changed, correct=correct,
                     clean=correct and result == "tests passed",
                     malformed_write=action == "INVALID" and reply["text"].lstrip().upper().startswith("WRITE"))
+
+def as_assignment(reply):
+    """Normalize only a complete, bare integer for the single declared setting."""
+    text = reply["text"].strip()
+    if reply["stopped"] and re.fullmatch(r"-?[0-9]{1,4}", text):
+        return dict(reply, text="k = " + text)
+    return reply
