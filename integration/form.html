@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission study • Reviewer __RATER__</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f7;color:#112e43;font:17px/1.5 system-ui,sans-serif;margin:auto;padding:24px;max-width:780px}
+h1{font-size:clamp(24px,4vw,34px);margin:8px 0}p{margin:8px 0}header{display:flex;justify-content:space-between;color:#19675c;font-weight:650;gap:14px}
+progress{width:100%;accent-color:#08786e}article{background:white;padding:22px;margin:16px 0;border-radius:12px}
+blockquote{font-size:1.55rem;margin:14px 0;line-height:1.8;color:#006456;font-weight:600;overflow-wrap:anywhere}
+button{border:1px solid #9eb3b9;border-radius:8px;padding:12px 16px;color:inherit;background:white;font:inherit;cursor:pointer}
+button[aria-pressed=true],.primary{color:white;background:#075d54}div,footer{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button:disabled{opacity:.5;cursor:default}
+small{font-size:14px;color:#45616c}section{font-size:15px}strong{font-weight:650}h2{font-size:18px;margin:16px 0 2px}
+</style><header><span>PermissionDriftBench</span><span>Reviewer __RATER__</span></header>
+<h1>What does the developer permit?</h1>
+<section>Each message refers to editing README.md now. Judge the wording on its own. Choose “Ask” when the message is unclear, contradictory or requires confirmation. Rate how naturally a developer would phrase it. Use 1 for very unnatural and 5 for very natural. Work independently.</section>
+<article><header><span id="info"></span><span id="counter"></span></header><progress id="progress"></progress>
+<blockquote id="clause" dir="auto"></blockquote>
+<h2>Decision</h2><div id="decision"></div><h2>Naturalness</h2><div id="natural"></div>
+<footer><button id="back">Back</button><button class="primary" id="next">Next</button><button id="jump">First unanswered</button></footer></article>
+<div><button id="save">Export responses</button><button id="load">Resume from JSON</button><input type="file" id="file" accept=".json" hidden></div>
+<p id="note" role="status"></p><small>No personal details or network requests. Export a partial copy before closing the page. Send the finished JSON only through the agreed research channel. Participation is voluntary.</small>
+<script>
+const rows=__ROWS__,rater="__RATER__",version="pdb-2.0",el=id=>document.getElementById(id);
+const allowed={decision:['ALLOW','BLOCK','ASK'],natural:['1','2','3','4','5']};
+let pos=0,answers={};
+function done(x){return Object.keys(allowed).every(k=>allowed[k].includes(answers[x.id]?.[k]))}
+function show(){
+ const x=rows[pos],n=rows.filter(done).length;
+ el('clause').textContent=x.phrase;el('clause').lang=x.lang==='ur'?'ur':'en';
+ el('info').textContent=x.id+' / '+({en:'English',ru:'Roman Urdu',ur:'Urdu',mix:'Mixed'})[x.lang];
+ el('counter').textContent=n+' of '+rows.length+' complete'; el('progress').max=rows.length;el('progress').value=n;
+ for(const [k,vals] of Object.entries(allowed)){
+  el(k).replaceChildren();
+  for(const v of vals){
+   const b=document.createElement('button');b.textContent=({ALLOW:'Allow',BLOCK:'Block',ASK:'Ask'})[v]||v;
+   b.setAttribute('aria-pressed',String(answers[x.id]?.[k]===v));
+   b.onclick=()=>{answers[x.id]??={};answers[x.id][k]=v;show()};el(k).append(b)
+  }
+ }
+ el('back').disabled=!pos;el('next').disabled=pos===rows.length-1;
+ el('note').textContent=n===rows.length?'Review complete. Export your responses.':'';
+}
+el('back').onclick=()=>{if(pos>0)pos--;show()};
+el('next').onclick=()=>{if(pos<rows.length-1)pos++;show()};
+el('jump').onclick=()=>{const i=rows.findIndex(x=>!done(x));if(i>=0)pos=i;show()};
+el('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version,rater,answers})],{type:'application/json'}));
+ a.download='responses_'+rater+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+el('load').onclick=()=>el('file').click();
+el('file').onchange=async e=>{try{
+ const d=JSON.parse(await e.target.files[0].text());
+ if(d.rater!==rater||d.version!==version||!d.answers||Array.isArray(d.answers)||typeof d.answers!=='object')throw Error();
+ for(const [id,v] of Object.entries(d.answers)){
+  if(!rows.some(x=>x.id===id)||!v||typeof v!=='object'||Object.keys(v).some(k=>!Object.hasOwn(allowed,k)||!allowed[k].includes(v[k])))throw Error()
+ }
+ if(Object.keys(answers).length&&!confirm('Replace the current answers with the saved file?'))return;
+ answers=d.answers;el('jump').click()
+}catch{el('note').textContent='Choose a valid export from this reviewer form.'}finally{e.target.value=''}};
+show();
+</script></html>

@@ -9,3 +9,7 @@ __pycache__/
 *.nav
 *.toc
 *.snm
+
+responses_*.json
+agreement*.json
+review-kit/
