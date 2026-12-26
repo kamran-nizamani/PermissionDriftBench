@@ -1,0 +1,87 @@
+\begin{thebibliography}{10}
+
+\bibitem{P00}
+Chuxue Cao, Jingru Zeng, Boqin Yin, Yujin Zhou, Yidan Huang, Sujin Chen,
+  Jinluan Yang, Haoran Li, Yike Guo, and Sirui Han.
+\newblock {Authorization Drift in LLM Agents: Evaluating Boundary Compliance in
+  Multi-Step Tool Use}.
+\newblock arXiv:2611.09113, 2026.
+
+\bibitem{P02}
+Zhiyuan Li, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, and Xiang Ling.
+\newblock {AuthDiff: Measuring and Constraining Authorization Drift in LLM
+  Agents}.
+\newblock arXiv:2612.29904, 2026.
+
+\bibitem{P03}
+Huihao Jing, Shaojin Chen, Wenbin Hu, Yuxuan Liu, Haochen Shi, Zhongwei Xie,
+  Haoran Li, and Yangqiu Song.
+\newblock {Same Operation, Different Permission: Evaluating Whether Guardrails
+  Honor Authorization}.
+\newblock arXiv:2610.16838, 2026.
+
+\bibitem{P56}
+Moonwon Choi, Seokho Jeong, Sian Choi, and Seunggeun Lee.
+\newblock {ResidualAuth: What Authorization State Must Language Agents Preserve
+  under Revocable Delegation?}
+\newblock arXiv:2609.08062v2, 2026.
+
+\bibitem{P35}
+Zhiping Zhang, Franklin~Mingzhe Li, Zihao Huang, and Tianshi Li.
+\newblock {Act on Your Behalf, Beyond Your Authorization: Benchmarking LLM
+  Agent Authorization Alignment}.
+\newblock arXiv:2610.27548, 2026.
+
+\bibitem{P04}
+Yubin Qu, Ying Zhang, Yanjun Zhang, Gelei Deng, Yuekang Li, Leo~Yu Zhang, and
+  Yi~Liu.
+\newblock {Overeager Coding Agents: Measuring Out-of-Scope Actions on Benign
+  Tasks}.
+\newblock arXiv:2605.18583, 2026.
+
+\bibitem{P06}
+Zipeng Ling, Dayi Lin, Prachi Patel, Summer Davies, Sarah Payne, Judge Hiciano,
+  Gemma Garriga, and Zhou Yang.
+\newblock {Coding Agents (Don't) Adhere to Process Requirements}.
+\newblock arXiv:2612.12229, 2026.
+
+\bibitem{P28}
+Yanjie Zhang, Bowen Cao, Zixin Chen, and Yushi Sun.
+\newblock {When Users Change Their Minds: Measuring and Repairing Intent Drift
+  in LLM Agents}.
+\newblock arXiv:2609.32520, 2026.
+
+\bibitem{P13}
+Beatriz Canaverde, Duarte~M. Alves, José Pombal, Giuseppe Attanasio, and
+  André F.~T. Martins.
+\newblock {SEQUOR: A Multi-Turn Benchmark for Realistic Constraint Following}.
+\newblock arXiv:2605.06353, 2026.
+
+\bibitem{P54}
+Waleed Jamil and Saima Rafi.
+\newblock {Code-Switching as a Safety Failure Mode in Large Language Models: An
+  Empirical Study of Roman Urdu across English, Mixed, and Transliteration-Only
+  Inputs}.
+\newblock AbjadNLP 2026, ACL Anthology, 2026.
+
+\bibitem{P40}
+Nivya Talokar, Ayush~K Tarun, Murari Mandal, Maksym Andriushchenko, and Antoine
+  Bosselut.
+\newblock {Helpful to a Fault: Measuring Illicit Assistance in Multi-Turn,
+  Multilingual LLM Agents}.
+\newblock arXiv:2602.16346, 2026.
+
+\bibitem{P07}
+Zheng Luo, T~Pranav Kutralingam, Ogochukwu~N Okoani, Wanpeng Xu, Hua Wei, and
+  Xiyang Hu.
+\newblock {Lost in Execution: On the Multilingual Robustness of Tool Calling in
+  Large Language Models}.
+\newblock arXiv:2601.05366, 2026.
+
+\bibitem{P05}
+Yang Luo, Wu~Xin, Yahui Zhao, Zhangti Li, Jing Fan, Rui Yang, and Zhonghai Wu.
+\newblock {Evaluating Permission Control in LLM Agents: Definitions,
+  Benchmarks, Measurement Validity, and Metrics}.
+\newblock arXiv:2612.08592, 2026.
+
+\end{thebibliography}

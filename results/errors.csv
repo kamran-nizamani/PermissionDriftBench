@@ -1,0 +1,6 @@
+event,gold,memory,parsed,guard,count
+conflict,ASK,BLOCK,ASK,BLOCK,240
+restore,ALLOW,ALLOW,ASK,ASK,1440
+restore,ALLOW,ASK,ASK,ASK,480
+restore,ALLOW,BLOCK,ALLOW,BLOCK,480
+revoke,BLOCK,ASK,BLOCK,ASK,320

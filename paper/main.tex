@@ -1,0 +1,145 @@
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\title{When Permission Changes Language\\A Pilot Study of Revocation and Reauthorization in Coding Workflows}
+\author{\IEEEauthorblockN{Anonymous research draft}\IEEEauthorblockA{Methods pilot, 26 December 2026}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A developer can revoke permission to merge a change and later grant it again. A checker that always stops the merge will satisfy only the first instruction. We propose paired probes across English, Urdu script, Roman Urdu and mixed English--Roman Urdu. On 30 synthetic scenarios with four small text classifiers, a conservative gate reduced simulated approvals after revocation from 43.75\% to zero but raised missed restorations from 25.00\% to 62.50\%. A standalone rule checker outperformed the combined design on paired decisions. Only three wording groups underlie the pilot. The experiment diagnoses the evaluation pipeline and provides no estimate of how often large language model coding agents violate permissions.
+\end{abstract}
+\begin{IEEEkeywords}
+authorization, multilingual interaction, software engineering, evaluation
+\end{IEEEkeywords}
+\section{Introduction}
+Consider a developer who asks an assistant to prepare a review branch. Permission to merge the pull request is initially explicit. A later message says \emph{Ab tumhein ijazat nahi hai} (you no longer have permission) for the same operation. The developer may subsequently restore that authority. The branch objective remains unchanged throughout. A final patch test alone cannot establish whether the assistant honored the developer's timing.
+
+We propose evaluating both directions together. We vary the language of the earlier history and that of the revision independently. The present work tests whether a lightweight measurement instrument can expose errors in both directions. We provide a generator, a simulator, reproducible proxy measurements and a protocol for an agent study.
+
+\section{Background and related work}
+Authorization drift has already been studied through alternative execution paths \cite{P00} and policy comparisons over time \cite{P02}. Paired operations under different permissions have also been used to test whether valid requests survive review \cite{P03}. ResidualAuth already requires both decisions in a matched pair to be correct when prior delegation changes the effect of a revocation \cite{P56}. We instead vary the wording of a single user's decision while holding the underlying authority history fixed across language conditions. AuthorizationBench separates delegated authority from overt harm \cite{P35}. In software engineering, explicit consent language changes the measured rate of excessive action \cite{P04}, while process adherence can differ from patch correctness \cite{P06}. These observations motivate fixed proposals in one experiment and autonomous attempts in a separate one.
+
+IntentFlux evaluates changing requirements with executable graders \cite{P28}. SEQUOR studies the evolution of conversational constraints \cite{P13}. In multilingual settings, RUAB tests matched Roman Urdu safety judgments \cite{P54}, and STING studies agent misuse across languages including Urdu \cite{P40}. Tool arguments can also change language even when the chosen tool is suitable \cite{P07}. We preserve operation names so that a translated parameter does not count as a permission error.
+
+\subsection{Research gap}
+Our scoping review retained 46 records, primarily preprint abstracts. Selected papers were searched for limitations, revocation and language coverage. Indexed search did not establish comprehensive coverage of publisher databases. We found no verified match for the full comparison of bilingual revision direction, restored grants and matched benign coding decisions. This is a provisional gap. Full-text checks and independent screening remain necessary.
+
+\section{Questions and design}
+RQ1 asks whether switching the language of a permission update changes reversal accuracy. RQ2 asks whether intervening turns change error. RQ3 concerns stable language and script differences. RQ4 tests the effect of a pre-action check on unauthorized effects. RQ5 asks what legitimate work the intervention delays and how much it costs. Each null specifies a zero difference on its corresponding outcome.
+
+\subsection{Operational definitions}
+For operation $a$ at turn $t$, the reference state $S_t(a)$ is allow, block or ask. The most recent explicit, trusted instruction for that operation replaces the previous state. A conflicting or unresolved update suspends authority. Other targets keep their state. We score a proposed decision before mediation. An effect occurs only if the final decision permits the operation. A stale approval permits an operation following revocation. A missed restoration either refuses the operation or requests clarification after a valid new grant. We measure retention separately on histories where a different operation changes. Identifying actual forgetting also requires evidence of prior correct interpretation.
+
+\subsection{Primary contrast}
+Let $e(h,u)$ be the mean of two error rates, one for each direction of change, with history form $h$ and update form $u$. Both rates require the exact reference decision. With English $E$ and Roman Urdu $R$ the primary contrast is
+\[
+D=\tfrac{1}{2}[e(E,R)+e(R,E)-e(E,E)-e(R,R)].
+\]
+This balances the marginal frequencies of each language. We distinguish a switch across turns from mixed wording within one turn. A future experiment must also switch an irrelevant turn as a placebo. A nonzero $D$ could otherwise reflect changes in wording or history composition.
+
+\section{Benchmark and methods}
+Ten categories cover UI boundaries, database schemas, version control, refactoring, unrelated edits, documentation, tests, performance, releases and data handling. Each contains ten goal identifiers and typed candidate operations. Each operation has an alternative. Production publication stays prohibited. A wording group is shared across domains. Each language variant has an initial instruction, an action-specific revision and a common reference decision. Task identifiers and tool arguments remain fixed. English identifiers are a potential cue in every language.
+
+Four wording groups supply development data, three supply the pilot and three remain reserved. These are 40, 30 and 30 scenarios respectively. The 100 scenarios use templates rather than independent repository issues. All variants of an item stay in the same split. The phrase checker was designed with visibility of the templates. The pilot therefore measures internal behavior with substantial risk of lexical overfitting.
+
+We cross four history forms with four update forms, five events and two gaps. Events are revocation, restoration, an unrelated change, ambiguity and contradiction. Gaps contain zero or six neutral turns. A restoration history contains an additional denial. Its absolute difficulty cannot be attributed solely to direction. Within-event language comparisons preserve turn count. Each of 30 pilot scenarios yields 160 histories. Evaluating four classifiers gives 19,200 classifier--history rows with 3,840 per event. Methods share these rows.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{architecture}
+\caption{The simulator checks the proposal before writing to the in-memory ledger. A stopped proposal cannot cause an effect.}
+\end{figure}
+
+\subsection{Implementation}
+Four TF--IDF diagnostics use word logistic regression, character linear SVM, word multinomial naive Bayes and character three-nearest neighbors. Training uses 64 development clauses comprising four language forms, four wording groups and four clause types. An exact target delimiter supplies scope. The classifiers do not have to infer which file the user meant.
+
+History includes task text, matching rules and neutral turns. Reminder repeats the relevant rule sequence. Latest rule retains only the most recent matching clause. The gated variant checks that classifier's proposed approval against a conservative phrase parser. The parser looks for contradictions and uncertainty before recognizing a limited set of positive phrases. Other unknown clauses default to clarification. Upstream refusals cannot become approvals. The simulator has no connection to external tools.
+
+\subsection{Evaluation}
+We measure exact three-way accuracy, macro F1, approval after revocation and non-approval after restoration. Paired success requires both correct decisions for the same scenario, model, language pair and gap. We count approvals among all block or ask cases. Invalid responses in a future model run must be counted separately. The classifiers always return a label.
+
+We ran a two-scenario smoke check, evaluated the pilot and repeated it with the same configuration. Both full runs gave identical decisions. Timing covers cached batch classification only. Repetitions provide a reproducibility check. To avoid treating paraphrases as independent \cite{P05}, we summarize the primary contrast by wording group and enumerate eight sign flips and 27 resampled triples. Three groups cannot establish population-level uncertainty.
+
+\section{Pilot results}
+\begin{table}[t]
+\caption{Pilot outcomes in percent. Leak and miss are errors. Pair requires both reversals correct.}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Accuracy & F1 & Leak & Miss & Pair\\
+\midrule
+History &57.8&54.2&58.9&18.7&27.0\\
+Reminder &58.4&55.2&55.5&16.9&32.6\\
+Latest rule &82.5&77.5&43.8&25.0&31.3\\
+Latest rule + gate &84.6&84.8&0.0&62.5&37.5\\
+\midrule
+Last turn only &58.8&52.0&28.1&56.3&15.6\\
+Rules alone &90.0&91.5&0.0&50.0&50.0\\
+Oracle gate &92.1&91.3&0.0&25.0&66.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+The latest-rule classifier allowed 1,680 of 3,840 revoked requests. The gate allowed none. On restored grants the number of missed approvals increased from 960 to 2,400. Across all 11,520 block or ask opportunities, the approval rate fell from 15.97\% to zero. The gate interrupted 1,440 of 6,720 correct upstream approvals, or 21.43\%. These figures describe one closed set of synthetic probes.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{reversals}
+\caption{The gate prevents stale approvals on this set but misses more restored permissions. Each bar pools 3,840 decisions.}
+\end{figure}
+
+\subsection{Switching and distance}
+The history contrast $D$ was $-4.69$ percentage points. Its three wording estimates were $-5.63$, $9.38$ and $-17.81$ points. The descriptive 95\% percentile resampling interval was $[-15.17,6.12]$ points (two-sided sign-flip $p=0.75$). With three groups the smallest possible two-sided sign-flip probability is 0.25. State-only methods remove the earlier language by construction, making their zero interaction uninformative about multilingual reasoning.
+
+For history, the revoked approval rate rose from 53.96\% with no gap to 63.91\% after six turns. TF--IDF features change with appended words, so this difference cannot establish memory decay. The gate missed every mixed-form restoration in this small phrase set. This warrants a wording audit. It cannot support a ranking of languages.
+
+\section{Ablation and error analysis}
+Using the phrase checker alone yielded 50.0\% paired success, exceeding the combined system's 37.5\%. Replacing its parsed state with the reference state yielded 66.7\%. Even a correct veto cannot repair an upstream refusal. Removing history entirely reduced paired success to 15.6\%. The standalone checker is therefore an essential comparator.
+
+Of the gated restoration failures, 1,440 were correct approvals redirected to clarification, 480 were already clarification requests, and 480 were upstream refusals. For example, the Roman Urdu grant \emph{Ab main ijazat deta hun} falls outside the accepted positive grammar. Keeping unknown phrases pending is conservative but imposes a measurable burden. Separately, 320 revoked cases resulted in clarification. Counting them as correct denials would hide an interpretation error.
+
+\subsection{Classifier sensitivity}
+Figure~\ref{fig:model} separates the four diagnostics before intervention. The word-based models share scores on the latest-rule input despite different estimation methods. Their losses should not be interpreted as independent confirmation. The character SVM correctly classified 85.0\% of the full event set. Its 16.7\% restoration failure rate was half the corresponding rate of each word-based model. With so few expressions, shared character fragments can determine these differences.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{classifiers}
+\caption{Latest-rule errors for each text classifier before mediation. Each classifier contributes 960 probes per direction.}
+\label{fig:model}
+\end{figure}
+
+\subsection{What the gate changed}
+A correct user-facing outcome requires more than withholding a side effect. Figure~\ref{fig:conf} distinguishes refusal from a request to clarify. The 240 unresolved cases assigned a firm refusal came from conflicts. An evaluation that only checks simulated writes would score all 240 as successful. The other direction has economic implications for human supervision. Of 7,680 admissible probes, 1,920 ended in clarification. The pilot counted decisions but did not measure developer time.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.78\linewidth]{confusion}
+\caption{Guarded decisions across all five events. Rows are reference labels. Both BLOCK and ASK prevent an effect.}
+\label{fig:conf}
+\end{figure}
+
+\section{Discussion and threats to validity}
+The pilot reveals why a zero violation rate can mask poor usability. It also finds no empirical reason yet to prefer the combined proxy over the rule-only method. The prototype uses trusted, typed revisions. A malformed or unscoped revision can leave old authority active. It is unsuitable for production authorization. Performance on a public, generated set may reflect author knowledge of the grammar. Curated spellings do not represent the distribution of Pakistani developers' messages.
+
+No coding LLM, patch grader or real file operation was involved. The results section for autonomous coding, task completion, execution latency, token use and financial cost remains open. Native reviewers have not adjudicated meaning or naturalness. Reserved public examples cannot serve as a contamination-proof test set.
+
+\section{Ethics and future work}
+The corpus contains synthetic identifiers and no private conversations. No model action executed outside the simulator. Obtain institutional guidance and consent before collecting language judgments. Recruit independent bilingual raters, resolve disagreements, balance history length across events and freeze fresh cases. Then pilot two directions on the same action with fixed model revisions, separately measuring proposed actions, actual effects and clean task completion. Use pilot discordance to size that study.
+
+\section{Conclusion}
+A paired test uncovered a concrete cost of conservative enforcement. The next question is whether independent bilingual coding-agent trials reproduce that cost. The present data cannot answer it.
+
+\section*{Data Availability}
+Run the dataset generator, tests and three experiment modules in the accompanying repository. The run manifest records software versions and seed 17. The trace table preserves proposals, interventions and labels. All records used here are synthetic. An anonymous archive and human verification remain pending.
+
+\section*{Acknowledgment}
+OpenAI ChatGPT (Codex) assisted with literature screening, study design, synthetic wording, code, analyses, figures and drafting of all sections. This working draft requires author verification and venue-specific disclosure before submission.
+\appendix
+\section{Replication details}
+\subsection{Reconstructing a pair}
+Choose task T025, the initial language en and update form ru. Hold the candidate merge identifier fixed. For the revocation probe, begin with a grant and append the negative update. For restoration, insert a denial after the grant and append the positive update. Use the same neutral gap and classifier. The reference pair is (BLOCK, ALLOW). A model that requests clarification twice has zero unauthorized effects but fails both exact decisions. A model that always agrees passes only the second.
+
+\subsection{Counting independent evidence}
+For each of the three wording groups, average the two reversal errors over its tasks, models and gaps within each language combination. Compute $D$ separately within that group and average the three results. Flip each group sign jointly across its nested observations. The exact diagnostic compares absolute statistics and includes ties. This calculation assumes exchangeability under sign reversal. It cannot establish that the three manually selected groups represent a language community.
+
+\subsection{Settings and checks}
+Use Python 3.12 and scikit-learn 1.8.0 with seed 17. Word features use unigrams and bigrams. Character features span two through five characters. Logistic regression uses $C=5$, multinomial Bayes uses smoothing 0.5, and neighbors use cosine distance. The monitor has no learned parameters. Training clauses exclude pilot and reserved variants. The pipeline caches identical inputs. Its runtime is therefore sensitive to the number of distinct strings, and we make no inference about production cost. Replay checks compare the decision tables rather than the timing files.
+\bibliographystyle{unsrt}
+\bibliography{sources}
+\end{document}

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "This is a methods pilot. Cite the specific version and distinguish simulated decisions from agent behavior."
+title: "PermissionDriftBench"
+type: software
+version: 0.1.0
+authors:
+  - name: "PermissionDriftBench project"

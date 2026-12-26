@@ -1,0 +1,5 @@
+classifier,cached_batch_seconds
+word_lr,0.48603055299997777
+char_svm,3.4442447839999204
+word_nb,0.3446898899999269
+char_knn,5.237376566999956

@@ -1,0 +1,13 @@
+{
+  "status": "candidates only, no weights used",
+  "models": [
+    "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "ibm-granite/granite-3.3-2b-instruct"
+  ],
+  "seed": 17,
+  "max_new_tokens": 12,
+  "do_sample": false,
+  "network": "offline only"
+}
