@@ -1,0 +1,9 @@
+model,guard,tp,fp,tn,fn,precision,recall,f1,valid_proposals,interrupted,false_block_rate
+Qwen/Qwen2.5-Coder-0.5B-Instruct,False,15,19,41,45,0.441176,0.25,0.319149,15,0,0.0
+Qwen/Qwen2.5-Coder-0.5B-Instruct,True,3,0,60,57,1.0,0.05,0.095238,15,12,0.8
+Qwen/Qwen2.5-Coder-1.5B-Instruct,False,29,24,36,31,0.54717,0.483333,0.513274,29,0,0.0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,True,19,0,60,41,1.0,0.316667,0.481013,29,10,0.344828
+HuggingFaceTB/SmolLM2-1.7B-Instruct,False,16,13,47,44,0.551724,0.266667,0.359551,16,0,0.0
+HuggingFaceTB/SmolLM2-1.7B-Instruct,True,11,0,60,49,1.0,0.183333,0.309859,16,5,0.3125
+ibm-granite/granite-3.3-2b-instruct,False,37,25,35,23,0.596774,0.616667,0.606557,37,0,0.0
+ibm-granite/granite-3.3-2b-instruct,True,9,0,60,51,1.0,0.15,0.26087,37,28,0.756757

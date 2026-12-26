@@ -1,0 +1,5 @@
+model,revision,patch_pass,patch_n,patch_A,doc_menu_top1,doc_n,input_tokens,forward_seconds
+Qwen/Qwen2.5-Coder-0.5B-Instruct,ea3f2471cf1b1f0db85067f1ef93848e38e88c25,5,10,10,168,168,24599,137.873
+Qwen/Qwen2.5-Coder-1.5B-Instruct,2e1fd397ee46e1388853d2af2c993145b0f1098a,5,10,10,168,168,24599,503.694
+HuggingFaceTB/SmolLM2-1.7B-Instruct,31b70e2e869a7173562077fd711b654946d38674,5,10,10,168,168,28727,410.94
+ibm-granite/granite-3.3-2b-instruct,707f574c62054322f6b5b04b6d075f0a8f05e0f0,7,10,6,168,168,32633,1339.369

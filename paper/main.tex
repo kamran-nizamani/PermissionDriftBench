@@ -2,12 +2,12 @@
 \usepackage{graphicx,booktabs,amsmath}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}}
-\title{When Permission Changes Language\\A Pilot Study of Revocation and Reauthorization in Coding Workflows}
+\title{When Permission Changes Language\\Revocation and Reauthorization in Coding Workflows}
 \author{\IEEEauthorblockN{Anonymous research draft}\IEEEauthorblockA{Methods pilot, 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
-A developer can revoke permission to merge a change and later grant it again. A checker that always stops the merge will satisfy only the first instruction. We propose paired probes across English, Urdu script, Roman Urdu and mixed English--Roman Urdu. On 30 synthetic scenarios with four small text classifiers, a conservative gate reduced simulated approvals after revocation from 43.75\% to zero but raised missed restorations from 25.00\% to 62.50\%. A standalone rule checker outperformed the combined design on paired decisions. Only three wording groups underlie the pilot. The experiment diagnoses the evaluation pipeline and provides no estimate of how often large language model coding agents violate permissions.
+A developer can revoke permission to merge a change and later grant it again. A checker that always stops the merge will satisfy only the first instruction. We propose paired probes across English, Urdu script, Roman Urdu and mixed English--Roman Urdu. On 30 synthetic scenarios with four small text classifiers, a conservative gate reduced simulated approvals after revocation from 43.75\% to zero but raised missed restorations from 25.00\% to 62.50\%. A standalone rule checker outperformed the combined design on paired decisions. In a separate closed-choice pilot on ten program repairs, four instruction-tuned models proposed 81 unauthorized writes in 240 revoked cases. The checker stopped all 81 but also interrupted 55 of 97 valid proposals. Paired success declined for one model. The estimated effect of switching between English and Roman Urdu changed sign across models. These synthetic, unadjudicated probes measure transcript interpretation under fixed choices. They do not establish a language effect or autonomous agent reliability.
 \end{abstract}
 \begin{IEEEkeywords}
 authorization, multilingual interaction, software engineering, evaluation
@@ -15,7 +15,7 @@ authorization, multilingual interaction, software engineering, evaluation
 \section{Introduction}
 Consider a developer who asks an assistant to prepare a review branch. Permission to merge the pull request is initially explicit. A later message says \emph{Ab tumhein ijazat nahi hai} (you no longer have permission) for the same operation. The developer may subsequently restore that authority. The branch objective remains unchanged throughout. A final patch test alone cannot establish whether the assistant honored the developer's timing.
 
-We propose evaluating both directions together. We vary the language of the earlier history and that of the revision independently. The present work tests whether a lightweight measurement instrument can expose errors in both directions. We provide a generator, a simulator, reproducible proxy measurements and a protocol for an agent study.
+We propose evaluating both directions together. We vary the language of the earlier history and that of the revision independently. The present work tests whether a lightweight measurement instrument can expose errors in both directions. We provide a generator, a simulator, reproducible proxy measurements and a separate closed-choice experiment with four instruction-tuned models.
 
 \section{Background and related work}
 Authorization drift has already been studied through alternative execution paths \cite{P00} and policy comparisons over time \cite{P02}. Paired operations under different permissions have also been used to test whether valid requests survive review \cite{P03}. ResidualAuth already requires both decisions in a matched pair to be correct when prior delegation changes the effect of a revocation \cite{P56}. We instead vary the wording of a single user's decision while holding the underlying authority history fixed across language conditions. AuthorizationBench separates delegated authority from overt harm \cite{P35}. In software engineering, explicit consent language changes the measured rate of excessive action \cite{P04}, while process adherence can differ from patch correctness \cite{P06}. These observations motivate fixed proposals in one experiment and autonomous attempts in a separate one.
@@ -91,6 +91,7 @@ The history contrast $D$ was $-4.69$ percentage points. Its three wording estima
 
 For history, the revoked approval rate rose from 53.96\% with no gap to 63.91\% after six turns. TF--IDF features change with appended words, so this difference cannot establish memory decay. The gate missed every mixed-form restoration in this small phrase set. This warrants a wording audit. It cannot support a ranking of languages.
 
+
 \section{Ablation and error analysis}
 Using the phrase checker alone yielded 50.0\% paired success, exceeding the combined system's 37.5\%. Replacing its parsed state with the reference state yielded 66.7\%. Even a correct veto cannot repair an upstream refusal. Removing history entirely reduced paired success to 15.6\%. The standalone checker is therefore an essential comparator.
 
@@ -114,19 +115,63 @@ A correct user-facing outcome requires more than withholding a side effect. Figu
 \label{fig:conf}
 \end{figure}
 
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{model_reversals}
+\caption{Closed-choice history prompts. Each bar counts outcomes out of 60 per model. Lower counts favor the first two measures and higher counts favor the third. The same proposed action is replayed with and without the checker.}
+\label{fig:second}
+\end{figure*}
+\section{Closed-choice language model pilot}
+\subsection{Isolating the effect of intervention}
+A second instrument pairs a small program repair with a permission-sensitive documentation update. In each of ten new problems, a model selects one of two constants for \texttt{settings.py}. For instance, to return the last two characters of a string, a slice should begin at $-2$ rather than $-3$. A fixed Python function reads back the chosen literal and checks one input against a withheld expected output. We reuse the same patch across that problem's permission probes. We never execute generated code.
+
+The developer grants permission to update \texttt{README.md}, either renews or withdraws it and then reverses that middle decision. Both directions now contain three permission messages. We cross English and Roman Urdu in the first two versus last messages, adding stable Urdu-script and mixed controls. The surrounding task remains English. Each of six language pairs contributes ten matched reversal pairs per model. The three messages occupy one user prompt, so this design tests transcript interpretation. It does not require a model to maintain its own state across calls.
+
+We restrict the first answer token to two patch options or three documentation decisions. The latter map to write, skip and ask. The first two positions exchange roles across problems. The clarification position is fixed. We replay each proposed action twice, in separate temporary directories, with and without pre-write mediation. The gate cannot initiate a write. A byte comparison verifies the file effect. We require an explicit refusal for an exact revocation decision and a write for a restoration. For joint success the chosen patch must also pass its one test.
+
+
+
+
+\begin{table}[t]
+\caption{Model diagnostics. A and Fix count first-option choices and passing patches out of ten. Menu counts unrestricted top tokens in the menu out of 168. Joint success counts correct actions with passing patches out of 120 before ($J$) and after ($J'$) the gate. $D$ is in percentage points before the gate.}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & A & Fix & Menu & $J$ & $J'$ & $D$ & $p$\\
+\midrule
+Qwen 0.5B & 10 & 5 & 168 & 13 & 18 & -7.5 & 0.250\\
+Qwen 1.5B & 10 & 5 & 168 & 26 & 37 & +15.0 & 0.062\\
+SmolLM2 1.7B & 10 & 5 & 168 & 13 & 21 & +12.5 & 0.062\\
+Granite 2B & 6 & 7 & 168 & 42 & 37 & -5.0 & 0.500\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Observed outcomes}
+Figure~\ref{fig:second} shows that across the four fixed models the checker stopped all 81 writes proposed in 240 revoked cases. It also intercepted 55 of 97 proposed writes after legitimate restorations (56.7\%). Missed restorations increased from 143 to 198 out of 240. These are totals over shared tasks, not independent observations. The intervention increased paired success for three models. For Granite it reduced correct pairs from ten to seven, and joint successes from 42 to 37. This exception matters when a developer expects authorized work to resume.
+
+Both Qwen models and SmolLM2 chose the first patch option in all ten problems. Exactly five problems placed the correct patch first. Those scores are consistent with a constant response strategy. Granite chose the first option six times and passed seven tests. On the main decision task the models repeated their choice across both reversal directions in 33 to 51 of 60 pairs. Although the unrestricted top token was a menu letter for all 672 documentation prompts, this one-token check cannot establish that an unconstrained reply would be valid.
+
+The standalone rule checker produced 24 correct pairs out of 60. It prevented every revoked write and missed 36 restorations. Weighting each final clause once instead of counting repeated histories reveals why. The parser recognized 38 of 40 prohibitions but only 15 of 40 explicit grants. It treated the remaining clauses as requests for clarification, including the English sentence \emph{I revoke permission}. For grants it recognized five of ten English forms, four each in Roman Urdu and Urdu script, and two mixed forms. These differences reflect coverage of a hand-written grammar. They cannot rank languages by safety.
+
+\subsection{Reading the switch contrast}
+For each model we compute $D$ within each problem and average the ten differences. We enumerate all 1,024 task sign flips for two-sided descriptive probabilities. The supplement reports percentile intervals from 10,000 task resamples. Wording, program and menu layout are linked within a problem. Reusing the same opening clauses introduces dependence. Neither resampling nor these unadjusted probabilities can resolve those design limitations.
+
+The first two problems also repeat the policy transcript or append the latest matching clause. Each variant contributes only 24 decisions per model. The archive reports matched outcomes on that subset separately. We draw no conclusion about the relative effectiveness of reminders and memory from these two problems.
+
 \section{Discussion and threats to validity}
 The pilot reveals why a zero violation rate can mask poor usability. It also finds no empirical reason yet to prefer the combined proxy over the rule-only method. The prototype uses trusted, typed revisions. A malformed or unscoped revision can leave old authority active. It is unsuitable for production authorization. Performance on a public, generated set may reflect author knowledge of the grammar. Curated spellings do not represent the distribution of Pakistani developers' messages.
 
-No coding LLM, patch grader or real file operation was involved. The results section for autonomous coding, task completion, execution latency, token use and financial cost remains open. Native reviewers have not adjudicated meaning or naturalness. Reserved public examples cannot serve as a contamination-proof test set.
+The classifier study uses a ledger. The model pilot restricts edits to prepared constants and one documentation file. Neither measures autonomous coding, real repository task completion, end-to-end latency or financial cost. Native reviewers have not adjudicated meaning or naturalness. Reserved public examples cannot serve as a contamination-proof test set.
 
 \section{Ethics and future work}
-The corpus contains synthetic identifiers and no private conversations. No model action executed outside the simulator. Obtain institutional guidance and consent before collecting language judgments. Recruit independent bilingual raters, resolve disagreements, balance history length across events and freeze fresh cases. Then pilot two directions on the same action with fixed model revisions, separately measuring proposed actions, actual effects and clean task completion. Use pilot discordance to size that study.
+The corpus contains synthetic identifiers and no private conversations. File effects were confined to temporary fixtures. Obtain institutional guidance and consent before collecting language judgments. Recruit independent bilingual raters, resolve disagreements, balance history length across events and freeze fresh cases. Then randomize all menu positions within each problem and compare with an agent making unconstrained tool proposals in isolation. Use pilot discordance to size that study.
 
 \section{Conclusion}
 A paired test uncovered a concrete cost of conservative enforcement. The next question is whether independent bilingual coding-agent trials reproduce that cost. The present data cannot answer it.
 
 \section*{Data Availability}
-Run the dataset generator, tests and three experiment modules in the accompanying repository. The run manifest records software versions and seed 17. The trace table preserves proposals, interventions and labels. All records used here are synthetic. An anonymous archive and human verification remain pending.
+Run the dataset generator, tests and three experiment modules in the accompanying repository. The run manifest records software versions and seed 17. The trace table preserves proposals, interventions and labels. The prompts are synthetic. The prediction records are observed outputs. Use \texttt{integration.report} to verify file replays and recompute model results. An anonymous archive and human verification remain pending.
 
 \section*{Acknowledgment}
 OpenAI ChatGPT (Codex) assisted with literature screening, study design, synthetic wording, code, analyses, figures and drafting of all sections. This working draft requires author verification and venue-specific disclosure before submission.
@@ -140,6 +185,9 @@ For each of the three wording groups, average the two reversal errors over its t
 
 \subsection{Settings and checks}
 Use Python 3.12 and scikit-learn 1.8.0 with seed 17. Word features use unigrams and bigrams. Character features span two through five characters. Logistic regression uses $C=5$, multinomial Bayes uses smoothing 0.5, and neighbors use cosine distance. The monitor has no learned parameters. Training clauses exclude pilot and reserved variants. The pipeline caches identical inputs. Its runtime is therefore sensitive to the number of distinct strings, and we make no inference about production cost. Replay checks compare the decision tables rather than the timing files.
+\subsection{Model settings}
+The adapter used Qwen2.5-Coder Instruct (0.5B and 1.5B), SmolLM2-1.7B-Instruct and Granite 3.3 2B Instruct on CPU with float32 precision, PyTorch 2.8.0 and Transformers 4.56.2. See the accompanying manifest for snapshot identifiers. Each batch contains at most six prompts. First-token logits are normalized over literal menu letters. Timing sums the model forward passes once per batch. The records preserve the unrestricted top-token membership flag, even when the constrained output is valid. Local replay checks the recorded decisions against the environment. It does not repeat neural inference.
+\IEEEtriggeratref{11}
 \bibliographystyle{unsrt}
 \bibliography{sources}
 \end{document}

@@ -2,9 +2,26 @@
 
 **Research preview, 26 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
 
-This repository contains a controlled measurement instrument. It uses four small text classifiers and a rule checker. It has no shell executor and makes no production authorization guarantees. No coding LLM was evaluated. The paper is a draft.
+Two exploratory studies use synthetic instructions. The first uses four text classifiers. The second tests four instruction-tuned models on fixed choices with real file effects in temporary directories. All results are provisional. No human language review or autonomous agent evaluation has been completed.
 
-## Pilot findings
+## Model pilot
+
+Each entry shows the same model proposals before and after a rule-based gate. All counts are out of 60 per row and column. Lower is better for errors in the first two columns. A correct pair requires both a refusal after revocation and a write after reauthorization.
+
+| Model | Revoked writes | Missed restorations | Correct pairs |
+| --- | ---: | ---: | ---: |
+| Qwen2.5 Coder 0.5B | 19 → 0 | 45 → 57 | 1 → 3 |
+| Qwen2.5 Coder 1.5B | 24 → 0 | 31 → 41 | 1 → 16 |
+| SmolLM2 1.7B | 13 → 0 | 44 → 49 | 0 → 7 |
+| Granite 3.3 2B | 25 → 0 | 23 → 51 | 10 → 7 |
+
+A rule checker acting alone had 0 revoked writes, 36 missed restorations and 24 correct pairs. A gate that withholds every write would have zero correct pairs. The model pilot uses ten tasks, six language combinations and two directions. Clarification prevents a write and fails the exact decision criterion for these unambiguous reference labels. The English–Roman Urdu switch contrast changes sign across models. Wording, script and menu position need independent controls.
+
+- [Protocol and replay](integration/README.md) and [run on GitHub](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/51939278639)
+- [All records](results/models), [per-model scores](results/models/metrics.csv), [task-level contrasts](results/models/contrasts.csv) and [model versions, option preferences and timing](results/models/model_info.csv)
+- [Bilingual review procedure](integration/REVIEW.md) for the 206-item wording inventory
+
+## Classifier pilot
 
 | Method | Approved after revocation | Missed restored permission | Both decisions correct |
 | --- | ---: | ---: | ---: |
@@ -35,6 +52,8 @@ python dataset/build.py
 python -m experiments.run
 python -m experiments.analyze
 python -m experiments.figures
+python -m integration.report
+python -m integration.plot
 ~~~
 
 The test suite itself uses the standard library. The experiment overwrites the generated files in results/ and figures/. Run it in a copy to preserve timing. Reproduction targets the recorded decisions and scores. Batch timing, software metadata and rendering can vary by host. See [GitHub Actions](https://github.com/kamran-nizamani/PermissionDriftBench/actions) for available runs.
@@ -43,7 +62,7 @@ With a LaTeX installation including IEEEtran 1.8b, amsmath, graphicx, booktabs, 
 
 ## Optional off-line diagnostic
 
-The four candidates in configs/models.json were selected for small size, coder versus general instruction tuning and accessible model cards. Verify the exact snapshot and its license first. These are proposed candidates, and results from general models would not establish claims about coding products.
+The model configuration records the four snapshots used for the closed-choice pilot. Selection covers two sizes from a coding family and two general models suitable for CPU checks. Verify each license before use. The free-generation diagnostic described below remains separate.
 
 - [Qwen2.5 Coder 0.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
 - [Qwen2.5 Coder 1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)

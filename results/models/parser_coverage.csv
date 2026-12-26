@@ -1,0 +1,9 @@
+language,gold,n,ALLOW,BLOCK,ASK
+en,ALLOW,10,5,0,5
+en,BLOCK,10,0,9,1
+ru,ALLOW,10,4,0,6
+ru,BLOCK,10,0,10,0
+ur,ALLOW,10,4,0,6
+ur,BLOCK,10,0,9,1
+mix,ALLOW,10,2,0,8
+mix,BLOCK,10,0,10,0

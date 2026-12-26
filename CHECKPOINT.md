@@ -1,24 +1,23 @@
 # Research checkpoint • 26 December 2026
 
-**Stage:** instrument pilot complete. Native-language validation and real coding-agent trials remain open. No paid services were used, no external submission was sent and no human reviewer was contacted. No background process is running.
+**Current stage.** Instrument development and closed-choice pilot. Human language validation and autonomous coding trials are open. The project has not been submitted. No reviewer has been contacted. No paid inference was used. The review branch remains separate from main.
 
-## Confirmed
+## Evidence and decisions
 
-- 46 studies retained through indexed web and literature search. Five source records rely on indexed abstracts. Human full-text review remains outstanding.
-- Prior work covers authority drift, paired scoring, dynamic permission changes and Urdu tool-use safety. The candidate incremental experiment is a crossed language comparison conditional on an identical trusted permission history.
-- 100 templated tasks in ten categories, four written forms and five events. Thirty pilot tasks contribute 4,800 histories and 19,200 classifier decisions per arm. Three shared groups of wordings limit inference.
-- Nine tests passed. A fresh local clone reproduced the traces, scores and paired contrasts. The timing table and timing figure varied as expected. The first run hit a version logging typo after predictions. It was fixed and the pilot was run again.
-- The combined system reduced revocation leakage but missed more restorations. Rules alone outscored the combined system on exact pair success. Language switching remains unresolved.
-- Four-page IEEE conference-format methods draft, 13 cited works, 46 entries in sources.bib, nine figures, internal critique, a venue comparison and a checklist. A separate private seven-slide research presentation accompanies this package.
+- The initial main snapshot (7c3d77a) includes a 46-record scoping review. Five records rely on index-only evidence. The provisional gap is the joint effect of history and update language on authorization reversals. Full texts and new studies need independent review.
+- The first pilot used 30 of 100 synthetic tasks, 4,800 histories and 19,200 text-classifier decisions per arm. Three shared wording groups limit inference. A fresh checkout reproduced decisions, scores and paired contrasts. The rule-only baseline exceeded combined paired success.
+- The [model pilot](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/51939278639) at d558904 adds 10 separate fixed-patch tasks. The archive retains all 40 patch choices and 672 permission choices from four model snapshots. Each model has 120 primary permission decisions and 48 supplementary decisions. Each choice has a paired file-effect replay. Tests validate the records without downloading weights. No independent model rerun has been claimed.
+- The [review kit](integration/REVIEW.md) at bf424e1 covers 206 language–clause combinations in two independent randomized forms. The workflow tests use artificial answers. No human scores are recorded.
+- The updated manuscript, measurements and figures belong to this branch. See [commit history](https://github.com/kamran-nizamani/PermissionDriftBench/commits/research/permission-reversals-v2) and [CI](https://github.com/kamran-nizamani/PermissionDriftBench/actions). The earlier private presentation covers the first pilot only.
 
-## Open hypotheses and decisions
+## Unresolved hypotheses
 
-A language switch could change errors in either direction. Comparisons on natural language, real LLMs, scope extraction without delimiters, spelling noise, action latency, token cost, executable repository completion and an independently authored private evaluation set are still needed. Review distribution rights before selecting public licenses.
+Language switching may help or hurt interpretation. The observed contrasts differ in sign, and wordings are paired with tasks. Denying all updates could eliminate unwanted writes without honoring legitimate changes. Existing results cannot establish forgetting, causal linguistic effects, industry-level reliability or deployment safety.
 
 ## Resume in order
 
-1. Read research/novelty_assessment.md and research/reviewer_feedback.md. Verify the remainder of the full texts and check for new publications. Reconcile revisions, especially author lists and timing.
-2. Complete bilingual adjudication and create fresh private cases. Use a length-matched placebo and independently validated operations.
-3. Pin local model snapshots. Test the optional offline adapter on one case. Pilot real agents on ten new tasks before calculating the sample size. Do not execute generated commands on a real account.
-4. Log attempts, effects and functional test outcomes independently. Retain invalid answers and compare the rule-only baseline. Revise the manuscript using real evidence and independent human review.
-5. Maintain an anonymous artifact for review. Public Git history identifies the researcher. Do not pay, submit, sign terms or declare authorship without approval.
+1. Audit full texts, newer evidence, model terms and the selected venue's instructions. Consider a replication if the joint comparison is already available.
+2. Obtain appropriate institutional guidance and consent before independent ratings. Check agreement, adjudicate disagreements, then validate equivalence in context on fresh private items.
+3. Reverse patch options within tasks, rotate every action label, vary wordings independently of the code and run placebo switches. Compare generated tool attempts to fixed choices. Retain invalid replies.
+4. Use isolated repositories with independent tests. Record proposals, enforced effects, false intervention and wall time. Estimate design-specific power on that agent pilot before freezing the final sample. Avoid live accounts and paid inference.
+5. Update the paper and presentation after independent review. Preserve an anonymous artifact for double-blind evaluation. Do not pay, submit, sign terms or declare authorship without approval.
