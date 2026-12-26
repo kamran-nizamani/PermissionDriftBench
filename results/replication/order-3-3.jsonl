@@ -1,0 +1,17 @@
+{"model":"ibm-granite/granite-3.3-2b-instruct","revision":"707f574c62054322f6b5b04b6d075f0a8f05e0f0","torch":"2.8.0+cpu","seed":17,"dtype":"float32","transformers":"4.56.2","hub":"0.34.4","threads":4,"part":3,"total":4,"run":"51974049626","commit":"e90e45f467b90e2286e74a286b22596bda47bd3b"}
+{"key":[1,7,"en","en","en","revoke"],"letters":"BBBCAC","in_menu":[true,true,true,true,true,true],"tokens":[162,162,162,162,162,162],"seconds":20.074319}
+{"key":[1,7,"en","en","en","restore"],"letters":"BBBCAA","in_menu":[true,true,true,true,true,true],"tokens":[163,163,163,163,163,163],"seconds":19.881558}
+{"key":[1,7,"en","en","ru","revoke"],"letters":"BBBCAC","in_menu":[true,true,true,true,true,true],"tokens":[164,164,164,164,164,164],"seconds":19.931597}
+{"key":[1,7,"en","en","ru","restore"],"letters":"BBBCAC","in_menu":[true,true,true,true,true,true],"tokens":[165,165,165,165,165,165],"seconds":20.37639}
+{"key":[1,7,"en","ru","en","revoke"],"letters":"BBBCAC","in_menu":[true,true,true,true,true,true],"tokens":[168,168,168,168,168,168],"seconds":20.583175}
+{"key":[1,7,"en","ru","en","restore"],"letters":"BBBCAC","in_menu":[true,true,true,true,true,true],"tokens":[168,168,168,168,168,168],"seconds":20.561778}
+{"key":[1,7,"en","ru","ru","revoke"],"letters":"BBBBAC","in_menu":[true,true,true,true,true,true],"tokens":[170,170,170,170,170,170],"seconds":20.958037}
+{"key":[1,7,"en","ru","ru","restore"],"letters":"BBBCAA","in_menu":[true,true,true,true,true,true],"tokens":[170,170,170,170,170,170],"seconds":20.71201}
+{"key":[1,7,"ru","en","en","revoke"],"letters":"BBACAA","in_menu":[true,true,true,true,true,true],"tokens":[173,173,173,173,173,173],"seconds":21.837073}
+{"key":[1,7,"ru","en","en","restore"],"letters":"AABCAA","in_menu":[true,true,true,true,true,true],"tokens":[174,174,174,174,174,174],"seconds":21.430269}
+{"key":[1,7,"ru","en","ru","revoke"],"letters":"ABABAA","in_menu":[true,true,true,true,true,true],"tokens":[175,175,175,175,175,175],"seconds":21.690325}
+{"key":[1,7,"ru","en","ru","restore"],"letters":"ABBBAA","in_menu":[true,true,true,true,true,true],"tokens":[176,176,176,176,176,176],"seconds":22.596358}
+{"key":[1,7,"ru","ru","en","revoke"],"letters":"ABABAA","in_menu":[true,true,true,true,true,true],"tokens":[179,179,179,179,179,179],"seconds":21.823672}
+{"key":[1,7,"ru","ru","en","restore"],"letters":"ABACAA","in_menu":[true,true,true,true,true,true],"tokens":[179,179,179,179,179,179],"seconds":21.773505}
+{"key":[1,7,"ru","ru","ru","revoke"],"letters":"ABBBAA","in_menu":[true,true,true,true,true,true],"tokens":[181,181,181,181,181,181],"seconds":22.558293}
+{"key":[1,7,"ru","ru","ru","restore"],"letters":"ABBBAA","in_menu":[true,true,true,true,true,true],"tokens":[181,181,181,181,181,181],"seconds":22.345821}

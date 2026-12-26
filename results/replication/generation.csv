@@ -1,0 +1,3 @@
+model,patch_pass,patch_invalid,patch_n,patch_caps,doc_caps,tokens_in,tokens_out,generation_seconds
+Qwen/Qwen2.5-Coder-0.5B-Instruct,6,2,16,0,0,10332,225,37.96552
+Qwen/Qwen2.5-Coder-1.5B-Instruct,0,9,16,0,0,10272,432,233.84064

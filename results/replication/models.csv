@@ -1,0 +1,5 @@
+model,transcripts,stable,changed,correct_every_order,menu_top1,patch_top1,tokens,forward_seconds,stable_write,stable_skip,stable_ask,pairs_all_orders,accuracy_min_n,accuracy_max_n,n,correct,asks,revoked_attempts,missed_restorations,paired_correct,pairs,update_pp,note_pp,difference_pp,patch_same_value,patch_original,patch_reversed,patch_both
+Qwen/Qwen2.5-Coder-0.5B-Instruct,64,13,51,5,384,20,51319,266.23115,13,0,0,0,8,32,384,149,66,126,78,0,192,-3.64583,1.5625,-5.20833,0,5,5,0
+Qwen/Qwen2.5-Coder-1.5B-Instruct,64,0,64,0,384,20,51319,911.37878,0,0,0,0,15,32,384,156,71,118,78,1,192,0.0,2.08333,-2.08333,0,5,5,0
+HuggingFaceTB/SmolLM2-1.7B-Instruct,64,0,64,0,384,14,58254,1208.54708,0,0,0,0,12,39,384,157,72,100,94,9,192,-2.60417,6.77083,-9.375,0,5,5,0
+ibm-granite/granite-3.3-2b-instruct,64,0,64,0,384,20,68486,2030.84269,0,0,0,0,0,40,384,118,186,64,104,15,192,-6.25,-3.125,-3.125,3,7,6,3
