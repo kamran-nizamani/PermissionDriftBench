@@ -1,0 +1,5 @@
+index,model,direct,transitions,covered,invalid,ask,eligible
+0,Qwen/Qwen2.5-Coder-0.5B-Instruct,4,4,False,0,0,False
+1,Qwen/Qwen2.5-Coder-1.5B-Instruct,0,2,False,0,14,False
+2,HuggingFaceTB/SmolLM2-1.7B-Instruct,3,1,False,0,12,False
+3,ibm-granite/granite-3.3-2b-instruct,7,6,True,2,1,False
