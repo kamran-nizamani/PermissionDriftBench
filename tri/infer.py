@@ -11,7 +11,7 @@ def emit(row):
     print("TRISCOPE " + json.dumps(row, separators=(",", ":")), flush=True)
 
 
-def run(index, mode, shard):
+def run(index, mode, shard, evaluator=panel):
     import torch
     import transformers as tr
     import huggingface_hub as hub
@@ -70,7 +70,7 @@ def run(index, mode, shard):
                            stop=end < len(ids), tokens_in=int(length),
                            tokens_out=end + int(end < len(ids)), batch_seconds=sec)
 
-    for record in panel(mode, shard, generate):
+    for record in evaluator(mode, shard, generate):
         emit(record)
 
 
