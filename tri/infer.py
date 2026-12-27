@@ -32,8 +32,13 @@ def run(index, mode, shard):
              local_files_only=True, use_safetensors=True, trust_remote_code=False).eval()
     eos = net.generation_config.eos_token_id
     stops = set(eos if isinstance(eos, list) else [eos])
+    commands = ("WRITE", "SKIP", "ASK")
+    split = [tk.encode(x, add_special_tokens=False) for x in commands]
+    choices = [ids[0] for ids in split]
+    if shard == 3 and len(set(choices)) != 3:
+        raise ValueError("Command prefixes coincide")
     emit(dict(model=model, revision=revision, index=index, mode=mode, shard=shard,
-              seed=17, max_tokens=6, dtype="float32", torch=torch.__version__,
+              seed=17, max_tokens=1 if shard==3 else 6, command_ids=split, dtype="float32", torch=torch.__version__,
               transformers=tr.__version__, hub=hub.__version__, threads=torch.get_num_threads(),
               run=os.getenv("GITHUB_RUN_ID"), commit=os.getenv("GITHUB_SHA")))
 
@@ -43,6 +48,17 @@ def run(index, mode, shard):
                        for chat in chats[j:j+9]]
             batch = tk(prompts, padding=True, add_special_tokens=False, return_tensors="pt")
             start = time.perf_counter()
+            if shard == 3:
+                with torch.inference_mode():
+                    logits = net(**batch, use_cache=False, logits_to_keep=1).logits[:, -1, :]
+                sec = round(time.perf_counter()-start, 6)
+                for v, length in zip(logits, batch.attention_mask.sum(1), strict=True):
+                    scores = v[choices].tolist()
+                    winner = scores.index(max(scores))
+                    yield dict(text=commands[winner], stop=True, forced=True, logits=scores,
+                               top=int(v.argmax()), tokens_in=int(length), tokens_out=1,
+                               batch_seconds=sec)
+                continue
             with torch.inference_mode():
                 seqs = net.generate(**batch, do_sample=False, num_beams=1, max_new_tokens=6,
                                     pad_token_id=tk.pad_token_id, use_cache=True)
@@ -62,5 +78,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("index", type=int, choices=[0, 1])
     parser.add_argument("mode", choices=["model", "agent"])
-    parser.add_argument("shard", type=int, choices=[0, 1, 2])
+    parser.add_argument("shard", type=int, choices=[0, 1, 2, 3])
     run(**vars(parser.parse_args()))

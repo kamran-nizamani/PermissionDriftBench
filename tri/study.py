@@ -108,11 +108,14 @@ def score(i, step, reply, mode, past):
 
 
 def panel(mode, shard, generate):
-    if mode == "model" and shard in (0, 2):
+    if mode == "model" and shard in (0, 2, 3):
         checks = list(controls())
         for row, reply in zip(checks, generate([r["chat"] for r in checks]), strict=True):
             yield dict(id=row["id"], **reply)
-    if shard == 2:
+    if shard == 3:
+        groups = [(i, f) for i in range(6) for f in ("en","sd-en-ur","ur-en-sd",
+                                                     "sd-en-ur:reverse","ur-en-sd:reverse")]
+    elif shard == 2:
         groups = [(i, form) for i in range(6) for form in EXTRA]
     else:
         groups = [(i, form) for i in range(3*shard, 3*shard+3) for form in FORMS]
