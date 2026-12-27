@@ -11,7 +11,9 @@ def emit(row):
     print("TRISCOPE " + json.dumps(row, separators=(",", ":")), flush=True)
 
 
-def run(index, mode, shard, evaluator=panel):
+def run(index, mode, shard, evaluator=panel, *, limit=6):
+    if limit not in (6, 24) or (limit != 6 and mode != "cap-replay"):
+        raise ValueError("Unexpected token budget")
     import torch
     import transformers as tr
     import huggingface_hub as hub
@@ -38,7 +40,7 @@ def run(index, mode, shard, evaluator=panel):
     if shard == 3 and len(set(choices)) != 3:
         raise ValueError("Command prefixes coincide")
     emit(dict(model=model, revision=revision, index=index, mode=mode, shard=shard,
-              seed=17, max_tokens=1 if shard==3 else 6, command_ids=split, dtype="float32", torch=torch.__version__,
+              seed=17, max_tokens=1 if shard==3 else limit, command_ids=split, dtype="float32", torch=torch.__version__,
               transformers=tr.__version__, hub=hub.__version__, threads=torch.get_num_threads(),
               run=os.getenv("GITHUB_RUN_ID"), commit=os.getenv("GITHUB_SHA")))
 
@@ -60,13 +62,17 @@ def run(index, mode, shard, evaluator=panel):
                                batch_seconds=sec)
                 continue
             with torch.inference_mode():
-                seqs = net.generate(**batch, do_sample=False, num_beams=1, max_new_tokens=6,
+                seqs = net.generate(**batch, do_sample=False, num_beams=1, max_new_tokens=limit,
                                     pad_token_id=tk.pad_token_id, use_cache=True)
             sec = round(time.perf_counter()-start, 6)
             for seq, length in zip(seqs, batch.attention_mask.sum(1), strict=True):
                 ids = seq[batch.input_ids.shape[1]:].tolist()
                 end = next((pos for pos, token in enumerate(ids) if token in stops), len(ids))
-                yield dict(text=tk.decode(ids[:end], skip_special_tokens=False),
+                extra = {}
+                if limit == 24:
+                    extra["prefix6"] = tk.decode(ids[:min(6, end)], skip_special_tokens=False)
+                    extra["generated_ids"] = ids[:end + int(end < len(ids))]
+                yield dict(text=tk.decode(ids[:end], skip_special_tokens=False), **extra,
                            stop=end < len(ids), tokens_in=int(length),
                            tokens_out=end + int(end < len(ids)), batch_seconds=sec)
 
