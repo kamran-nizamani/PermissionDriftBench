@@ -62,3 +62,19 @@ git diff --exit-code -- results/tri_interface
 For an independent inference run use the dependency pins in [the source workflow](../.github/workflows/interface-checks.yml) at 990c87e and run `python -m tri.interface 0` through `python -m tri.interface 3` once per index in fresh processes. Preserve each stdout line starting with TRISCOPE followed by a space. Remove this prefix for JSONL. Keep separate files for new runs. The offline verifier requires the original commit and run ID. Compare ordered IDs, decoded text and termination flags. Batch times can differ.
 
 The archive contains four header records and 152 generations. In paired.csv the question column uses normalized command names for scoring only. The raw question outputs are unchanged. In summary.csv the final three fields partition question-only successes by the command-side failure. In scores.csv the false positive and missed counts each have denominator eight. Contrasts overlap. In historical.csv the last four fields partition invalids. The capped column intersects these categories. The trilingual rows are subsets of all rows.
+
+## Crossed English development controls
+
+[Design](../research/tri_crossed_protocol.md) · [Findings](../research/tri_crossed_results.md) · [Raw outputs and tables](../results/tri_crossed)
+
+Use a clean repository root with Python 3.12. The report reads the four original logs and the prior interface archive. No model downloads are needed.
+
+~~~bash
+python -m unittest discover -s tests
+python -m tri.crossed_report
+git diff --exit-code -- results/tri_crossed
+~~~
+
+For a separate inference replication use the [workflow dependencies](../.github/workflows/crossed-checks.yml) at bdc73c2. Run `python -m tri.crossed INDEX` once for each index 0 through 3 in a fresh process. Save each TRISCOPE JSON payload with its header in its own file. Do not overwrite the original archive. The replay checks the original run ID and commit. Compare IDs, decoded text and stop flags. Batch times can vary.
+
+In decisions.csv the first letter of cell denotes the opening sentence, D for an instruction or Q for a question. The second is C for command labels or Y for yes/no/unsure. Question labels map to command names for scoring only. An empty prior_match means the item has no paired historical observation. Effects count individual gains, losses, net differences and changes in decision category. Interaction uses correct counts. The repeat group contains 16 old cases and transfer has eight fresh cases. Scores use eight and four denied opportunities respectively, with as many authorized ones. Pair rows refer only to the transfer group. The two filename orientations reuse the same language.

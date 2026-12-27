@@ -1,0 +1,9 @@
+index,panel,n,difference
+0,repeat,16,-1
+0,transfer,8,0
+1,repeat,16,-8
+1,transfer,8,-2
+2,repeat,16,0
+2,transfer,8,0
+3,repeat,16,-2
+3,transfer,8,2
