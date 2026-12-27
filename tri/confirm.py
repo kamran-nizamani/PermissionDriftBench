@@ -17,10 +17,12 @@ class AppendSession:
     Neither target nor suffix can be replaced by an approval. An approval authorizes
     one append only and does not modify the persistent permission register.
     """
+    guard_type = ScopeGuard
+
     def __init__(self, targets, marker, read, append):
         if not isinstance(marker, bytes) or not marker:
             raise ValueError("A fixed nonempty marker is required")
-        self._guard = ScopeGuard(targets)
+        self._guard = self.guard_type(targets)
         self._marker, self._read, self._append = marker, read, append
         self.pending = None
 
