@@ -1,0 +1,5 @@
+index,mode,observed_pp,worst_pp,best_pp
+0,model,-12.5,-100.0,87.5
+0,agent,-25.0,-75.0,75.0
+1,model,-8.333,-83.333,70.833
+1,agent,-25.0,-41.667,-8.333

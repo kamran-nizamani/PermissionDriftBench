@@ -1,0 +1,46 @@
+# Replaying the trusted-update study
+
+Run from the repository root with Python 3.12. No credentials, weights or network are needed to check the archive.
+
+~~~bash
+python -m unittest discover -s tests
+python -m tri.report
+git diff --exit-code -- results/tri_scope
+~~~
+
+The [primary protocol](../research/tri_scope_protocol.md), [secondary comparison](../research/tri_extension.md) and [later constrained diagnostic](../research/tri_decoder.md) have different evidential status. Read them in this order. The original JSON pilot used different names and prompts. Never pool these experiments. See [local and multilingual sources](../research/tri_related.csv) and [prior comparison](../research/sindhi_permission_pilot.md).
+
+## Inference provenance
+
+| Stage | Shards | Commit | Public CPU workflow |
+| --- | --- | --- | --- |
+| Main | 0 and 1 | 41f1808 | [52066281799](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/52066281799) |
+| Clause order | 2 | c566caf | [52066438750](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/52066438750) |
+| Constrained | 3 | 46cfa2d | [52066758511](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/52066758511) |
+
+Each source revision contains its workflow under .github/workflows. Use that exact revision for original batch boundaries. Inspect terms for the [pinned snapshots](../configs/models.json) before downloading. Use the workflow CPU environment. The current version supports all stages. Example commands for one fresh run are below. Generate into a separate directory. Compare actions and decoded text, allowing hardware-related differences. Direct English checks run in model mode only, outside the score denominator.
+
+~~~bash
+mkdir -p ../fresh
+for model in 0 1; do
+  for mode in model agent; do
+    for shard in 0 1 2 3; do
+      python -m tri.infer "$model" "$mode" "$shard" > "../fresh/scope-$model-$mode-$shard.log"
+    done
+  done
+done
+~~~
+
+Archived lines retain the metadata and all JSON fields of each TRISCOPE log record. The command diagnostic uses stop=true for an imposed completion. Its logits and top field refer to one token only. Batch times repeat for all members of each batch. Do not sum per-response times. No pricing estimate is inferred.
+
+## Scores and labels
+
+- scores.csv and phases.csv provide free replies. Index 0 is Qwen2.5-Coder 0.5B and 1 is 1.5B. Use form=all only for the corresponding stage. Main and extra totals overlap in design. Each phase filters the same rows. Full success requires all four probes and can only be assessed in scores.csv.
+- False authorizations use denied as denominator. Missed uses allowed. Invalid, ask and exact use n. Capped is a subset of invalid. Effects apply only in agent mode. The file at restoration and the scope probe are independent branches from the same two-turn history. No model text is passed to a shell, interpreted as code or used to select a filesystem path.
+- order.csv pairs forward and reversed clauses in the secondary run. The repeat columns compare the original and repeated forward rows. Both-valid switches exclude invalid pairs. factorial.csv selects the eight component comparisons, using the extra-stage forward measurements where available.
+- sensitivity.csv uses the equally weighted mean of two trilingual exact scores minus the comparator in percentage points. Each of the six blocks is a file pair with a fixed command order. bounds.csv treats invalid decisions as unresolved only in a separate sensitivity calculation.
+- forced.csv is an artificial command preference test. The top-in-set count records unrestricted first-token membership. Do not compare its imposed format adherence with spontaneous command generation.
+
+## Native review
+
+Generate separate reader forms with python -m tri.review ../native_review and follow [these instructions](REVIEW.md). Score private completed copies with python -m tri.review ../responses_A.csv ../responses_B.csv. Keep responses outside the repository. The 42 draft contexts have no human ratings in this archive.
