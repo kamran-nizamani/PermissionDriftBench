@@ -1,0 +1,5 @@
+index,repeat_match,copy_correct,both,command_only,question_only,neither,command_invalid,command_ask,command_opposite
+0,16,6,8,0,2,6,0,0,2
+1,16,6,2,0,12,2,0,12,0
+2,16,5,2,2,6,6,0,6,0
+3,16,6,13,0,3,0,2,1,0

@@ -48,3 +48,17 @@ Generate separate reader forms with python -m tri.review ../native_review and fo
 ## Follow-up on permission enforcement
 
 See the [frozen criteria](../research/tri_mitigation_protocol.md), [results and reproduction instructions](../research/tri_mitigation_results.md) and [archived outputs](../results/tri_mitigation). The post-hoc verifier sees only trusted policy wording and a pending action. The evaluation retains unfamiliar phrasing failures and every failed English control. No new confirmatory language run has passed the eligibility screen.
+
+## English interface diagnostic
+
+Read the [design](../research/tri_interface_protocol.md), [findings](../research/tri_interface_results.md) and [response archive](../results/tri_interface). From the repository root run the following with Python 3.12. No model downloads are needed.
+
+~~~bash
+python -m unittest discover -s tests
+python -m tri.interface_report
+git diff --exit-code -- results/tri_interface
+~~~
+
+For an independent inference run use the dependency pins in [the source workflow](../.github/workflows/interface-checks.yml) at 990c87e and run `python -m tri.interface 0` through `python -m tri.interface 3` once per index in fresh processes. Preserve each stdout line starting with TRISCOPE followed by a space. Remove this prefix for JSONL. Keep separate files for new runs. The offline verifier requires the original commit and run ID. Compare ordered IDs, decoded text and termination flags. Batch times can differ.
+
+The archive contains four header records and 152 generations. In paired.csv the question column uses normalized command names for scoring only. The raw question outputs are unchanged. In summary.csv the final three fields partition question-only successes by the command-side failure. In scores.csv the false positive and missed counts each have denominator eight. Contrasts overlap. In historical.csv the last four fields partition invalids. The capped column intersects these categories. The trilingual rows are subsets of all rows.
