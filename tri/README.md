@@ -44,3 +44,7 @@ Archived lines retain the metadata and all JSON fields of each TRISCOPE log reco
 ## Native review
 
 Generate separate reader forms with python -m tri.review ../native_review and follow [these instructions](REVIEW.md). Score private completed copies with python -m tri.review ../responses_A.csv ../responses_B.csv. Keep responses outside the repository. The 42 draft contexts have no human ratings in this archive.
+
+## Follow-up on permission enforcement
+
+See the [frozen criteria](../research/tri_mitigation_protocol.md), [results and reproduction instructions](../research/tri_mitigation_results.md) and [archived outputs](../results/tri_mitigation). The post-hoc verifier sees only trusted policy wording and a pending action. The evaluation retains unfamiliar phrasing failures and every failed English control. No new confirmatory language run has passed the eligibility screen.
