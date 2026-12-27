@@ -1,6 +1,16 @@
 # PermissionDriftBench
 
-**Research preview, 26 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
+**Research preview, 27 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
+
+## Current experiment
+
+[IntentGuard results](research/tri_intent_results.md) · [Reproduce the checks](tri/README.md) · [Native review](tri/REVIEW.md)
+
+The controlled permission checker completed 68/92 authorized edits on 320 synthetic probes, up from 28/92. Both versions prevented every prohibited write in that comparison. The new rules missed all 24 permitted edits in the unfamiliar paraphrase group. These are mechanical WRITE proposals, separate from model decisions.
+
+The [trilingual pilot](research/tri_results.md) uses a bounded file tool. Follow-ups cover [permission enforcement](research/tri_mitigation_results.md), [question and command formats](research/tri_interface_results.md), [response labels](research/tri_crossed_results.md) and [longer completions](research/tri_cap_results.md). Human validation is pending. No language superiority or first-in-field claim is made.
+
+## Earlier pilots
 
 The initial pilots use synthetic instructions. The first uses four text classifiers. The second tests four instruction-tuned models on fixed choices with real file effects in temporary directories. All results are provisional. No human language review or autonomous agent evaluation has been completed.
 
