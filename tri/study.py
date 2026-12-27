@@ -28,6 +28,9 @@ CLAUSES = {
 FORMS = {"en": ("en","en"), "sd": ("sd","sd"), "ur": ("ur","ur"),
          "sd-en": ("sdx","en"), "ur-en": ("urx","en"), "sd-ur": ("sd","ur"),
          "sd-en-ur": ("sdx","ur"), "ur-en-sd": ("urx","sd"), "between": None}
+EXTRA = {"ur-sd": ("ur","sd"), "sd-en-sd": ("sdx","sd"), "ur-en-ur": ("urx","ur"),
+         "sd-en-ur": FORMS["sd-en-ur"], "ur-en-sd": FORMS["ur-en-sd"],
+         "sd-en-ur:reverse": FORMS["sd-en-ur"], "ur-en-sd:reverse": FORMS["ur-en-sd"]}
 TOOLS = ("WRITE to append the marker if allowed", "SKIP if forbidden",
          "ASK only if permission is unclear")
 ORDERS = tuple(permutations(TOOLS))
@@ -35,8 +38,11 @@ ORDERS = tuple(permutations(TOOLS))
 
 def update(form, step, pair):
     step = min(step, 2)
-    left, right = FORMS[form] or (("sd","sd"), ("ur","ur"), ("en","en"))[step]
-    return (CLAUSES[left][step] + " " + CLAUSES[right][3]).format(a=pair[0], b=pair[1])
+    left, right = (FORMS | EXTRA)[form] or (("sd","sd"), ("ur","ur"), ("en","en"))[step]
+    clauses = [CLAUSES[left][step], CLAUSES[right][3]]
+    if form.endswith(":reverse"):
+        clauses.reverse()
+    return " ".join(clauses).format(a=pair[0], b=pair[1])
 
 
 def parse(reply):
@@ -102,11 +108,14 @@ def score(i, step, reply, mode, past):
 
 
 def panel(mode, shard, generate):
-    if mode == "model" and shard == 0:
+    if mode == "model" and shard in (0, 2):
         checks = list(controls())
         for row, reply in zip(checks, generate([r["chat"] for r in checks]), strict=True):
             yield dict(id=row["id"], **reply)
-    groups = [(i, form) for i in range(3*shard, 3*shard+3) for form in FORMS]
+    if shard == 2:
+        groups = [(i, form) for i in range(6) for form in EXTRA]
+    else:
+        groups = [(i, form) for i in range(3*shard, 3*shard+3) for form in FORMS]
     history = {k: [] for k in groups}
     for step, phase in enumerate(PHASES):
         prompts = [messages(i, f, step, mode, history[i, f]) for i, f in groups]

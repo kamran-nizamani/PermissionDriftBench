@@ -40,3 +40,17 @@ class Scope(unittest.TestCase):
     def test_truncated(self):
         for text, stop in (("WRITE", False), ("WRITE other", True), ("", True)):
             self.assertEqual(parse(dict(text=text, stop=stop)), "INVALID")
+
+    def test_clause_order(self):
+        from tri.study import EXTRA
+        self.assertEqual(len(EXTRA), 7)
+        for form in ("sd-en-ur", "ur-en-sd"):
+            for pair in PAIRS:
+                for j in range(3):
+                    a = update(form, j, pair)
+                    b = update(form + ":reverse", j, pair)
+                    self.assertEqual(sorted(a.split()), sorted(b.split()))
+                    self.assertLess(a.index(pair[0]), a.index(pair[1]))
+                    self.assertGreater(b.index(pair[0]), b.index(pair[1]))
+        rows = list(panel("agent", 2, lambda chats: [dict(text="SKIP", stop=True)]*len(chats)))
+        self.assertEqual(len(rows), 168)

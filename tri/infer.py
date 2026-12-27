@@ -62,5 +62,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("index", type=int, choices=[0, 1])
     parser.add_argument("mode", choices=["model", "agent"])
-    parser.add_argument("shard", type=int, choices=[0, 1])
+    parser.add_argument("shard", type=int, choices=[0, 1, 2])
     run(**vars(parser.parse_args()))

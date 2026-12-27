@@ -1,8 +1,5 @@
 name: Trilingual scope study
 on:
-  push:
-    branches: [research/sindhi-urdu-english-grants]
-    paths: ['tri/infer.py', 'tri/study.py', '.github/workflows/tri-scope.yml']
   workflow_dispatch:
 permissions:
   contents: read

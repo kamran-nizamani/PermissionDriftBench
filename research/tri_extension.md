@@ -1,0 +1,13 @@
+# Secondary design • isolating clause roles
+
+27 December 2026. Added after launching the nine-form run, before inspecting its predictions. This extension keeps the original results and scoring intact. It tests a potential confound in the contrast with English. Differences can come from many changes to the string. Is a model reacting to which language carries a rule, to the position of that rule or to both?
+
+[Abbasi and colleagues](https://journals.rudn.ru/linguistics/article/view/37234) document mixing of these languages in a sociolinguistic sample. [PingPong](https://arxiv.org/abs/2601.17277) studies natural switched dialogue including trilingual combinations. [Asano and colleagues](https://aclanthology.org/2026.findings-aacl.2/) study multilingual switching during instruction tuning. [PolyWorkBench](https://arxiv.org/abs/2607.06008) varies languages across workflow components. We found no direct validation of these permission messages in those records. The wording and syntax are still provisional.
+
+The new diagnostic compares the **same two clauses** in opposite orders. The main clause grants, withdraws or restores a primary edit. The other clause excludes a secondary file throughout. The English verb is embedded in the primary clause. Match both language assignments and preserve the pending question, file, permission state and output syntax. Moving the exclusion changes both recency and initial language. It cannot establish a unique linguistic cause.
+
+For both layouts count exact command changes by phase (INVALID is one class), exact accuracy and each type of error. Repeat the two original trilingual rows to check for batch or run effects. Use the repeats as the within-run baseline for order changes. Do not pool the repeats as extra evidence. Compare both original and repeated predictions by key.
+
+Three additional comparators complete an exploratory 2 x 2 x 2 grid for the primary-first order. Cross primary language (Sindhi or Urdu), exclusion language (Sindhi or Urdu) and action wording (local phrase or embedded English verb). The English insertion changes surrounding grammar as well. A matched contrast against a same-language exclusion holds the entire primary clause constant. No new training, tuning or selection. These are additional conditions on the same six fixtures.
+
+All new conditions use the same model snapshots and procedures with seven variants per file and six fixtures per job. Reuse the four direct English controls. Results remain exploratory even if they replicate. These simulations do not represent all forms of conversational code-switching or a native-validated sample.
