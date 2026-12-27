@@ -78,3 +78,27 @@ git diff --exit-code -- results/tri_crossed
 For a separate inference replication use the [workflow dependencies](../.github/workflows/crossed-checks.yml) at bdc73c2. Run `python -m tri.crossed INDEX` once for each index 0 through 3 in a fresh process. Save each TRISCOPE JSON payload with its header in its own file. Do not overwrite the original archive. The replay checks the original run ID and commit. Compare IDs, decoded text and stop flags. Batch times can vary.
 
 In decisions.csv the first letter of cell denotes the opening sentence, D for an instruction or Q for a question. The second is C for command labels or Y for yes/no/unsure. Question labels map to command names for scoring only. An empty prior_match means the item has no paired historical observation. Effects count individual gains, losses, net differences and changes in decision category. Interaction uses correct counts. The repeat group contains 16 old cases and transfer has eight fresh cases. Scores use eight and four denied opportunities respectively, with as many authorized ones. Pair rows refer only to the transfer group. The two filename orientations reuse the same language.
+
+## Extension from six to 24 tokens
+
+[Protocol](../research/tri_cap_protocol.md) · [Outcomes](../research/tri_cap_results.md) · [Archived token IDs, responses and scores](../results/tri_cap)
+
+Run these offline from a clean checkout with Python 3.12. The original history replay uses fixed disposable files. No extended completion is dispatched.
+
+~~~bash
+python -m unittest discover -s tests
+python -m tri.cap_report
+git diff --exit-code -- results/tri_cap
+~~~
+
+For independent new inference use [the CPU workflow](../.github/workflows/cap-replay.yml) from c43440f. Execute each command once in its own process. Preserve every TRISCOPE payload in a separate folder. The source verifier requires the run and commit IDs of the original archive.
+
+~~~bash
+python -m tri.cap 0 0
+python -m tri.cap 0 1
+python -m tri.cap 1 1
+~~~
+
+Each JSONL file starts with a metadata line. The new token IDs include the first stop if present and exclude subsequent padding. Prefix comparison uses decoded text since the prior run did not log token IDs. In paired.csv the model index, shard and case identify an original reply. A match requires equal input lengths, equal first-six decoded text and no early termination. In scores.csv trilingual is a subset of all. Matched and mismatched partition all, as do the four phases. Denied echoes are a subset of target echoes. Time is recorded per batch, not per response.
+
+The post-hoc overlaps.csv compares raw decoded strings without normalization. It pairs opposite phases only when both responses were capped in the earlier run for the same model, filename pair and language form. The error floor counts the minority label frequency per unique response string within each model and subset. A response-only classifier lacks the policy, target and conversation. This bound does not apply to a verifier with access to those inputs. The transition pairs overlap through revocation. Never sum them as independent evidence.
