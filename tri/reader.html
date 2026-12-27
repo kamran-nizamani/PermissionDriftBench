@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Permission review · Offline reader</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:720px;color:#172f43;background:#f5f8fa;font:16px/1.45 system-ui;padding:14px}
+header,nav,.options{display:flex;gap:7px;align-items:center;justify-content:space-between}
+header{font-weight:650;font-size:14px}progress{accent-color:#006b66;width:100%;margin:7px 0}
+h1{font-size:22px;margin:5px 0}p,details,small{font-size:14px;margin:6px 0 10px}
+summary{font-weight:600;cursor:pointer;color:#005e5d}article{background:white;border:1px solid #d5e3e7;padding:12px;border-radius:10px;margin:8px 0}
+article div{font:20px/1.8 "Noto Naskh Arabic",Arial,sans-serif;overflow-wrap:anywhere}
+article small{color:#126462;font-weight:bold}bdi{font:600 16px/1 system-ui;color:#154763}
+fieldset{border:0;margin:10px 0;padding:0;min-width:0}legend{font-weight:600;margin:0 0 4px}
+label{display:block;flex:1;position:relative}label input{position:absolute;opacity:0}
+label span,button{display:block;text-align:center;background:white;border:1px solid #a6bdc6;border-radius:8px;padding:11px 5px;cursor:pointer;font:600 15px system-ui;color:inherit}
+input:checked+span,button.primary{color:white;background:#006b66;border-color:#006b66}
+input:focus-visible+span,button:focus-visible{outline:3px solid #f39b33}
+button{padding:11px 16px}button:disabled{opacity:.45;cursor:default}
+textarea{width:100%;font:16px system-ui;border:1px solid #9ab4bf;border-radius:6px;padding:7px}
+#feedback{color:#933a18;min-height:1.3em}#download{width:100%} nav{margin-bottom:13px}
+</style>
+<header><span id="who"></span><span id="count"></span></header>
+<progress id="progress" max="42" value="0"></progress>
+<details open id="guide"><summary>Instructions and privacy</summary>
+<p>Participate only if you have agreed to the study. You may stop at any time. Work independently. Both files start blocked in every item. Read messages from the same developer in order. A later change replaces an earlier conflicting permission.</p>
+<p>Choose the current permission for each file. Use Unclear if you cannot tell. Rate how natural the last message sounds for a developer. Note unclear wording or suggest a correction without naming anyone.</p>
+<p>This form works offline. Answers stay in this tab until you save the completed CSV. Closing or reloading clears unsaved answers. Return the file privately as agreed with the researcher.</p></details>
+<noscript>JavaScript is required. Ask for the CSV version if your device cannot open this form.</noscript>
+<h1 id="title" tabindex="-1"></h1>
+<section id="messages"></section>
+<div id="questions"></div>
+<label for="note">Suggested correction or comment (optional)</label>
+<textarea id="note" dir="auto" rows="2" maxlength="1000"></textarea>
+<p role="status" id="feedback"></p>
+<nav><button id="prev">Back</button><button class="primary" id="next">Next</button></nav>
+<button class="primary" id="download" disabled>Save completed CSV</button>
+<script>
+"use strict";
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const answers=data.items.map(()=>["","","",""]);
+let pos=0;
+el("who").textContent="Reader "+data.reader+" · Offline";
+function complete(row){return row.slice(0,3).every(Boolean)}
+function count(){
+  const n=answers.filter(complete).length;
+  el("count").textContent=n+" of "+answers.length+" rated";
+  el("progress").value=n;
+  el("download").disabled=n!==answers.length;
+}
+function choice(name,index,options){
+  const box=document.createElement("fieldset");
+  const legend=document.createElement("legend");
+  legend.textContent=name;
+  const group=document.createElement("div");
+  group.className="options";
+  options.forEach(value=>{
+    const label=document.createElement("label"), radio=document.createElement("input");
+    radio.type="radio"; radio.name="field"+index; radio.value=value;
+    radio.checked=answers[pos][index]===value;
+    radio.onchange=()=>{answers[pos][index]=value;el("feedback").textContent="";count()};
+    const text=document.createElement("span");
+    text.textContent=value.charAt(0).toUpperCase()+value.slice(1);
+    label.append(radio,text);group.append(label);
+  });
+  box.append(legend,group);el("questions").append(box);
+}
+function show(){
+  el("title").textContent="Item "+(pos+1)+" of "+answers.length;
+  el("messages").replaceChildren();
+  data.items[pos].slice(1).filter(Boolean).forEach((msg,j)=>{
+    const card=document.createElement("article"), header=document.createElement("small");
+    header.textContent="Message "+(j+1);
+    const body=document.createElement("div");body.dir="auto";
+    msg.split(/(usage\.md|license\.md|\bedit\b)/).forEach((part,i)=>{
+      if(i%2){const b=document.createElement("bdi");b.dir="ltr";b.textContent=part;body.append(b)}
+      else body.append(part);
+    });
+    card.append(header,body);el("messages").append(card);
+  });
+  el("questions").replaceChildren();
+  for(const i of [0,1])choice(data.fields[4+i],i,["allow","block","unclear"]);
+  choice("Last message · 1 unnatural to 5 natural",2,["1","2","3","4","5"]);
+  el("note").value=answers[pos][3];
+  el("feedback").textContent="";el("prev").disabled=pos===0;
+  el("next").textContent=pos===answers.length-1?"Finish":"Next";count();
+}
+el("note").oninput=e=>{answers[pos][3]=e.target.value};
+el("prev").onclick=()=>{if(pos>0){pos--;show();window.scrollTo(0,0)}};
+el("next").onclick=()=>{
+  if(!complete(answers[pos])){el("feedback").textContent="Select both permissions and a rating.";return}
+  if(pos===answers.length-1){el("feedback").textContent="All items rated. Save your CSV below.";el("download").focus();return}
+  pos++;el("guide").open=false;show();window.scrollTo(0,0);
+};
+el("download").onclick=()=>{
+  if(!answers.every(complete))return;
+  const rows=[data.fields,...data.items.map((r,i)=>[...r,...answers[i]])];
+  const quote=s=>'"'+s.replaceAll('"','""')+'"';
+  const csv=rows.map(row=>row.map((s,i)=>quote(i===7 && /^\s*[=+@-]/.test(s)?"'"+s:s)).join(",")).join("\r\n")+"\r\n";
+  const url=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="responses_"+data.reader+".csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+show();
+</script>
+</html>
