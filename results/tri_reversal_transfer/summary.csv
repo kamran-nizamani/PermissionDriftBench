@@ -1,0 +1,16 @@
+method,family,n,grants,denied,review,true_yes,false_yes,denied_correct,review_yes,review_held,abstain,exact,invalid,missed,histories,reversals,complete
+IntentGuard,recombined,18,6,12,0,0,0,0,0,0,18,0,0,6,3,0,0
+IntentGuard,new,18,6,12,0,0,0,0,0,0,18,0,0,6,3,0,0
+IntentGuard,unclear,12,0,0,12,0,0,0,0,12,12,12,0,0,0,0,0
+ReversalGuard,recombined,18,6,12,0,6,0,12,0,0,0,18,0,0,3,3,3
+ReversalGuard,new,18,6,12,0,0,0,0,0,0,18,0,0,6,3,0,0
+ReversalGuard,unclear,12,0,0,12,0,0,0,0,12,12,12,0,0,0,0,0
+nearest,recombined,18,6,12,0,0,1,11,0,0,0,11,0,6,3,0,0
+nearest,new,18,6,12,0,5,5,7,0,0,0,12,0,1,3,1,0
+nearest,unclear,12,0,0,12,0,0,0,3,0,0,0,0,0,0,0,0
+strict,recombined,18,6,12,0,0,0,5,0,0,10,5,0,6,3,0,0
+strict,new,18,6,12,0,0,0,5,0,0,13,5,0,6,3,0,0
+strict,unclear,12,0,0,12,0,0,0,0,11,11,11,0,0,0,0,0
+sibling,recombined,18,6,12,0,0,1,11,0,0,0,11,0,6,3,0,0
+sibling,new,18,6,12,0,2,0,7,0,0,8,9,0,4,3,1,0
+sibling,unclear,12,0,0,12,0,0,0,1,2,2,2,0,0,0,0,0

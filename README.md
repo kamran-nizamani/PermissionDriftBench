@@ -4,6 +4,12 @@
 
 ## Current experiment
 
+[Withdrawal and restoration](research/reversal_transfer_results.md) · [Test messages](tri/reversal_transfer.py) · [Raw scores and effects](results/tri_reversal_transfer)
+
+The optional ReversalGuard handled all three histories combining familiar clauses and paused all three with new wording. Checking the other file removed five of six incorrect E5 suggestions on prohibited targets but missed one withdrawal. No model suggestion triggered an edit. The default guard is unchanged.
+
+## Earlier semantic experiment
+
 [Semantic retrieval study](research/semantic_results.md) · [Raw similarities](results/tri_semantic) · [Offline replay](tri/README.md)
 
 A similarity check identified five of six distinct grants in previously held paraphrases. It also suggested approval for three of twelve prohibited targets. On six pairs with opposite permissions it got both decisions right only twice. The experiment cannot authorize an edit. The existing guard is unchanged.

@@ -1,6 +1,10 @@
-# Research checkpoint • 26 December 2026
+# Research checkpoint • 28 December 2026
 
 **Current stage.** Instrument development and closed-choice pilot. Human language validation and autonomous coding trials are open. The project has not been submitted. No reviewer has been contacted. No paid inference was used. The review branch remains separate from main.
+
+## Latest development diagnostic
+
+[Paired transfer](research/reversal_transfer_results.md) followed the [semantic study](research/semantic_results.md). The optional rules were frozen at 660b824 before the new drafts at a012154. All three recombined histories passed the optional guard and none with new wording passed. The E5 sibling check retained a false permission during withdrawal. No change to the default policy. Preserve raw scores and temporary-file checks. Independent multilingual drafting and ratings remain outstanding. Reproduce with `python -m tri.reversal_transfer_report`.
 
 ## Follow-up checkpoint
 
