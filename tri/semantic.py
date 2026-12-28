@@ -80,8 +80,8 @@ def corpus():
     return [(key,text) for key,text,_ in (*bank(),*queries())]
 
 
-def fingerprint():
-    return sha256(json.dumps(corpus(),ensure_ascii=False).encode()).hexdigest()
+def fingerprint(data=None):
+    return sha256(json.dumps(corpus() if data is None else data,ensure_ascii=False).encode()).hexdigest()
 
 
 def grams(text):
@@ -103,7 +103,7 @@ def emit(record):
     print("SEMANTIC "+json.dumps(record,separators=(",",":")),flush=True)
 
 
-def infer():
+def infer(data=None):
     import huggingface_hub as hub
     import torch
     import transformers as tr
@@ -116,7 +116,7 @@ def infer():
     tok=tr.AutoTokenizer.from_pretrained(folder,local_files_only=True,trust_remote_code=False)
     net=tr.AutoModel.from_pretrained(folder,local_files_only=True,trust_remote_code=False,
                                      use_safetensors=True,torch_dtype=torch.float32).eval()
-    data=corpus()
+    data=corpus() if data is None else data
     vectors=[]
     with torch.inference_mode():
         for start in range(0,len(data),16):
@@ -131,7 +131,7 @@ def infer():
         n=len(list(bank()))
         scores=features[n:]@features[:n].T
     emit(dict(model=MODEL,revision=REVISION,torch=torch.__version__,transformers=tr.__version__,
-              hub=hub.__version__,seed=17,batch=16,dim=features.shape[1],corpus=fingerprint(),
+              hub=hub.__version__,seed=17,batch=16,dim=features.shape[1],corpus=fingerprint(data),
               commit=os.getenv("GITHUB_SHA"),run=os.getenv("GITHUB_RUN_ID")))
     for (key,_),row in zip(data[n:],scores.tolist(),strict=True):
         emit(dict(id=key,scores=row))

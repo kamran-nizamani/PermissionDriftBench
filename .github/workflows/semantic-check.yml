@@ -30,4 +30,4 @@ jobs:
           python -m pip install --disable-pip-version-check 'torch==2.8.0' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'transformers==4.56.2' 'huggingface-hub==0.34.4' 'safetensors==0.6.2'
       - name: Compare synthetic permission messages
-        run: python -m tri.semantic
+        run: python -m tri.reversal_transfer
