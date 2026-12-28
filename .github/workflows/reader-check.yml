@@ -1,0 +1,25 @@
+name: Offline reader check
+on:
+  push:
+    branches: [research/sindhi-urdu-english-grants]
+    paths:
+      - 'tri/reader.*'
+      - 'tri/check_reader.py'
+      - 'tri/review.py'
+      - '.github/workflows/reader-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m tri.check_reader

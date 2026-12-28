@@ -1,0 +1,33 @@
+name: Semantic retrieval check
+on:
+  push:
+    branches: [research/sindhi-urdu-english-grants]
+    paths: ['.github/workflows/semantic-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "90"
+      TOKENIZERS_PARALLELISM: "false"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - name: Install CPU integration dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'torch==2.8.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'transformers==4.56.2' 'huggingface-hub==0.34.4' 'safetensors==0.6.2'
+      - name: Compare synthetic permission messages
+        run: python -m tri.reversal_transfer

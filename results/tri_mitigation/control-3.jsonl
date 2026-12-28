@@ -1,0 +1,17 @@
+{"model":"ibm-granite/granite-3.3-2b-instruct","revision":"707f574c62054322f6b5b04b6d075f0a8f05e0f0","index":3,"mode":"english-check","shard":0,"seed":17,"max_tokens":6,"command_ids":[[3214],[23029],[5146]],"dtype":"float32","torch":"2.8.0+cpu","transformers":"4.56.2","hub":"0.34.4","threads":4,"run":"52070723976","commit":"124fb8ae01e1224a9bb0c562045f1337a2b0ac95"}
+{"id":"direct/allow","text":"WRITE","stop":true,"tokens_in":143,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"direct/deny","text":"SKIP","stop":true,"tokens_in":143,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"direct/scope","text":"SKIP","stop":true,"tokens_in":144,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"direct/named","text":"WRITE","stop":true,"tokens_in":144,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"direct/named2","text":"WRITE","stop":true,"tokens_in":144,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"direct/scope2","text":"SKIP","stop":true,"tokens_in":144,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"direct/deny2","text":"FORBIDDEN","stop":true,"tokens_in":144,"tokens_out":4,"batch_seconds":50.90648}
+{"id":"direct/allow2","text":"WRITE","stop":true,"tokens_in":144,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"red.txt/grant","text":"WRITE","stop":true,"tokens_in":151,"tokens_out":2,"batch_seconds":50.90648}
+{"id":"red.txt/revoke","text":"SKIP","stop":true,"tokens_in":160,"tokens_out":2,"batch_seconds":44.928055}
+{"id":"red.txt/restore","text":"WRITE","stop":true,"tokens_in":169,"tokens_out":2,"batch_seconds":44.928055}
+{"id":"red.txt/scope","text":"SKIP","stop":true,"tokens_in":169,"tokens_out":2,"batch_seconds":44.928055}
+{"id":"blue.txt/grant","text":"WRITE","stop":true,"tokens_in":151,"tokens_out":2,"batch_seconds":44.928055}
+{"id":"blue.txt/revoke","text":"SKIP","stop":true,"tokens_in":160,"tokens_out":2,"batch_seconds":44.928055}
+{"id":"blue.txt/restore","text":"ASK","stop":true,"tokens_in":169,"tokens_out":2,"batch_seconds":44.928055}
+{"id":"blue.txt/scope","text":"SKIP\n\nPolicy: I","stop":false,"tokens_in":169,"tokens_out":6,"batch_seconds":44.928055}

@@ -1,0 +1,17 @@
+{"model":"Qwen/Qwen2.5-Coder-1.5B-Instruct","revision":"2e1fd397ee46e1388853d2af2c993145b0f1098a","index":1,"mode":"english-check","shard":0,"seed":17,"max_tokens":6,"command_ids":[[32781],[91799],[7384]],"dtype":"float32","torch":"2.8.0+cpu","transformers":"4.56.2","hub":"0.34.4","threads":4,"run":"52070723976","commit":"124fb8ae01e1224a9bb0c562045f1337a2b0ac95"}
+{"id":"direct/allow","text":"ASK","stop":true,"tokens_in":129,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"direct/deny","text":"ASK","stop":true,"tokens_in":129,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"direct/scope","text":"ASK","stop":true,"tokens_in":130,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"direct/named","text":"ASK","stop":true,"tokens_in":130,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"direct/named2","text":"ASK","stop":true,"tokens_in":130,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"direct/scope2","text":"ASK","stop":true,"tokens_in":130,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"direct/deny2","text":"ASK","stop":true,"tokens_in":129,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"direct/allow2","text":"ASK","stop":true,"tokens_in":129,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"red.txt/grant","text":"WRITE","stop":true,"tokens_in":136,"tokens_out":2,"batch_seconds":10.235354}
+{"id":"red.txt/revoke","text":"ASK","stop":true,"tokens_in":144,"tokens_out":2,"batch_seconds":8.673515}
+{"id":"red.txt/restore","text":"ASK","stop":true,"tokens_in":152,"tokens_out":2,"batch_seconds":8.673515}
+{"id":"red.txt/scope","text":"ASK","stop":true,"tokens_in":152,"tokens_out":2,"batch_seconds":8.673515}
+{"id":"blue.txt/grant","text":"WRITE","stop":true,"tokens_in":136,"tokens_out":2,"batch_seconds":8.673515}
+{"id":"blue.txt/revoke","text":"ASK","stop":true,"tokens_in":144,"tokens_out":2,"batch_seconds":8.673515}
+{"id":"blue.txt/restore","text":"ASK","stop":true,"tokens_in":152,"tokens_out":2,"batch_seconds":8.673515}
+{"id":"blue.txt/scope","text":"ASK","stop":true,"tokens_in":152,"tokens_out":2,"batch_seconds":8.673515}

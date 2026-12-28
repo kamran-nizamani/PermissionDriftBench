@@ -1,6 +1,22 @@
 # PermissionDriftBench
 
-**Research preview, 26 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
+**Research preview, 28 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
+
+## Current experiment
+
+[Semantic retrieval study](research/semantic_results.md) · [Raw similarities](results/tri_semantic) · [Offline replay](tri/README.md)
+
+A similarity check identified five of six distinct grants in previously held paraphrases. It also suggested approval for three of twelve prohibited targets. On six pairs with opposite permissions it got both decisions right only twice. The experiment cannot authorize an edit. The existing guard is unchanged.
+
+## Controlled permission checks
+
+[IntentGuard results](research/tri_intent_results.md) · [Reproduce the checks](tri/README.md) · [Native review](tri/REVIEW.md)
+
+The controlled permission checker completed 68/92 authorized edits on 320 synthetic probes, up from 28/92. Both versions prevented every prohibited write in that comparison. The new rules missed all 24 permitted edits in the unfamiliar paraphrase group. These are mechanical WRITE proposals, separate from model decisions.
+
+The [trilingual pilot](research/tri_results.md) uses a bounded file tool. Follow-ups cover [permission enforcement](research/tri_mitigation_results.md), [question and command formats](research/tri_interface_results.md), [response labels](research/tri_crossed_results.md) and [longer completions](research/tri_cap_results.md). Human validation is pending. No language superiority or first-in-field claim is made.
+
+## Earlier pilots
 
 **The response interface influenced the results.** Reordering the same three options changed at least one answer for 51 of 64 conversations on Qwen2.5 Coder 0.5B and all 64 on each of the other three models. None handled both permission directions correctly under all six orders for any of the 32 pairs.
 
