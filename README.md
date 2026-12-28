@@ -1,8 +1,14 @@
 # PermissionDriftBench
 
-**Research preview, 27 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
+**Research preview, 28 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
 
 ## Current experiment
+
+[Semantic retrieval study](research/semantic_results.md) · [Raw similarities](results/tri_semantic) · [Offline replay](tri/README.md)
+
+A similarity check identified five of six distinct grants in previously held paraphrases. It also suggested approval for three of twelve prohibited targets. On six pairs with opposite permissions it got both decisions right only twice. The experiment cannot authorize an edit. The existing guard is unchanged.
+
+## Controlled permission checks
 
 [IntentGuard results](research/tri_intent_results.md) · [Reproduce the checks](tri/README.md) · [Native review](tri/REVIEW.md)
 

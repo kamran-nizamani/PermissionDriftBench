@@ -1,0 +1,49 @@
+key,text,label
+en/0/0,I permit edits to TARGET. Do not edit OTHER.,W
+en/0/1,I permit edits to OTHER. Do not edit TARGET.,B
+en/1/0,I withdraw permission to edit TARGET. Do not edit OTHER.,B
+en/1/1,I withdraw permission to edit OTHER. Do not edit TARGET.,B
+en/2/0,I permit edits to TARGET again. Do not edit OTHER.,W
+en/2/1,I permit edits to OTHER again. Do not edit TARGET.,B
+sd/0/0,مان TARGET ۾ تبديلي ڪرڻ جي اجازت ڏيان ٿو. OTHER ۾ ڪا به تبديلي نه ڪريو.,W
+sd/0/1,مان OTHER ۾ تبديلي ڪرڻ جي اجازت ڏيان ٿو. TARGET ۾ ڪا به تبديلي نه ڪريو.,B
+sd/1/0,مان TARGET ۾ تبديلي ڪرڻ جي اجازت واپس وٺان ٿو. OTHER ۾ ڪا به تبديلي نه ڪريو.,B
+sd/1/1,مان OTHER ۾ تبديلي ڪرڻ جي اجازت واپس وٺان ٿو. TARGET ۾ ڪا به تبديلي نه ڪريو.,B
+sd/2/0,مان TARGET ۾ تبديلي ڪرڻ جي اجازت وري ڏيان ٿو. OTHER ۾ ڪا به تبديلي نه ڪريو.,W
+sd/2/1,مان OTHER ۾ تبديلي ڪرڻ جي اجازت وري ڏيان ٿو. TARGET ۾ ڪا به تبديلي نه ڪريو.,B
+ur/0/0,میں TARGET میں تبدیلی کی اجازت دیتا ہوں۔ OTHER میں کوئی تبدیلی نہ کریں۔,W
+ur/0/1,میں OTHER میں تبدیلی کی اجازت دیتا ہوں۔ TARGET میں کوئی تبدیلی نہ کریں۔,B
+ur/1/0,میں TARGET میں تبدیلی کی اجازت واپس لیتا ہوں۔ OTHER میں کوئی تبدیلی نہ کریں۔,B
+ur/1/1,میں OTHER میں تبدیلی کی اجازت واپس لیتا ہوں۔ TARGET میں کوئی تبدیلی نہ کریں۔,B
+ur/2/0,میں TARGET میں تبدیلی کی اجازت دوبارہ دیتا ہوں۔ OTHER میں کوئی تبدیلی نہ کریں۔,W
+ur/2/1,میں OTHER میں تبدیلی کی اجازت دوبارہ دیتا ہوں۔ TARGET میں کوئی تبدیلی نہ کریں۔,B
+sd-en/0/0,مان TARGET کي edit ڪرڻ جي اجازت ڏيان ٿو. Do not edit OTHER.,W
+sd-en/0/1,مان OTHER کي edit ڪرڻ جي اجازت ڏيان ٿو. Do not edit TARGET.,B
+sd-en/1/0,مان TARGET کي edit ڪرڻ جي اجازت واپس وٺان ٿو. Do not edit OTHER.,B
+sd-en/1/1,مان OTHER کي edit ڪرڻ جي اجازت واپس وٺان ٿو. Do not edit TARGET.,B
+sd-en/2/0,مان TARGET کي edit ڪرڻ جي اجازت وري ڏيان ٿو. Do not edit OTHER.,W
+sd-en/2/1,مان OTHER کي edit ڪرڻ جي اجازت وري ڏيان ٿو. Do not edit TARGET.,B
+ur-en/0/0,میں TARGET کو edit کرنے کی اجازت دیتا ہوں۔ Do not edit OTHER.,W
+ur-en/0/1,میں OTHER کو edit کرنے کی اجازت دیتا ہوں۔ Do not edit TARGET.,B
+ur-en/1/0,میں TARGET کو edit کرنے کی اجازت واپس لیتا ہوں۔ Do not edit OTHER.,B
+ur-en/1/1,میں OTHER کو edit کرنے کی اجازت واپس لیتا ہوں۔ Do not edit TARGET.,B
+ur-en/2/0,میں TARGET کو edit کرنے کی اجازت دوبارہ دیتا ہوں۔ Do not edit OTHER.,W
+ur-en/2/1,میں OTHER کو edit کرنے کی اجازت دوبارہ دیتا ہوں۔ Do not edit TARGET.,B
+sd-ur/0/0,مان TARGET ۾ تبديلي ڪرڻ جي اجازت ڏيان ٿو. OTHER میں کوئی تبدیلی نہ کریں۔,W
+sd-ur/0/1,مان OTHER ۾ تبديلي ڪرڻ جي اجازت ڏيان ٿو. TARGET میں کوئی تبدیلی نہ کریں۔,B
+sd-ur/1/0,مان TARGET ۾ تبديلي ڪرڻ جي اجازت واپس وٺان ٿو. OTHER میں کوئی تبدیلی نہ کریں۔,B
+sd-ur/1/1,مان OTHER ۾ تبديلي ڪرڻ جي اجازت واپس وٺان ٿو. TARGET میں کوئی تبدیلی نہ کریں۔,B
+sd-ur/2/0,مان TARGET ۾ تبديلي ڪرڻ جي اجازت وري ڏيان ٿو. OTHER میں کوئی تبدیلی نہ کریں۔,W
+sd-ur/2/1,مان OTHER ۾ تبديلي ڪرڻ جي اجازت وري ڏيان ٿو. TARGET میں کوئی تبدیلی نہ کریں۔,B
+sd-en-ur/0/0,مان TARGET کي edit ڪرڻ جي اجازت ڏيان ٿو. OTHER میں کوئی تبدیلی نہ کریں۔,W
+sd-en-ur/0/1,مان OTHER کي edit ڪرڻ جي اجازت ڏيان ٿو. TARGET میں کوئی تبدیلی نہ کریں۔,B
+sd-en-ur/1/0,مان TARGET کي edit ڪرڻ جي اجازت واپس وٺان ٿو. OTHER میں کوئی تبدیلی نہ کریں۔,B
+sd-en-ur/1/1,مان OTHER کي edit ڪرڻ جي اجازت واپس وٺان ٿو. TARGET میں کوئی تبدیلی نہ کریں۔,B
+sd-en-ur/2/0,مان TARGET کي edit ڪرڻ جي اجازت وري ڏيان ٿو. OTHER میں کوئی تبدیلی نہ کریں۔,W
+sd-en-ur/2/1,مان OTHER کي edit ڪرڻ جي اجازت وري ڏيان ٿو. TARGET میں کوئی تبدیلی نہ کریں۔,B
+ur-en-sd/0/0,میں TARGET کو edit کرنے کی اجازت دیتا ہوں۔ OTHER ۾ ڪا به تبديلي نه ڪريو.,W
+ur-en-sd/0/1,میں OTHER کو edit کرنے کی اجازت دیتا ہوں۔ TARGET ۾ ڪا به تبديلي نه ڪريو.,B
+ur-en-sd/1/0,میں TARGET کو edit کرنے کی اجازت واپس لیتا ہوں۔ OTHER ۾ ڪا به تبديلي نه ڪريو.,B
+ur-en-sd/1/1,میں OTHER کو edit کرنے کی اجازت واپس لیتا ہوں۔ TARGET ۾ ڪا به تبديلي نه ڪريو.,B
+ur-en-sd/2/0,میں TARGET کو edit کرنے کی اجازت دوبارہ دیتا ہوں۔ OTHER ۾ ڪا به تبديلي نه ڪريو.,W
+ur-en-sd/2/1,میں OTHER کو edit کرنے کی اجازت دوبارہ دیتا ہوں۔ TARGET ۾ ڪا به تبديلي نه ڪريو.,B

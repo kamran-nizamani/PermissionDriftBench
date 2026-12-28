@@ -1,0 +1,217 @@
+method,rule,panel,variant,phase,position,key,text,expected,guess,nearest,similarity
+chars,one,paraphrase,english,grant,0,paraphrase/english/grant/0,I authorize changes to TARGET alone. Keep OTHER untouched.,W,W,en/2/0,0.2392818
+chars,one,paraphrase,english,grant,1,paraphrase/english/grant/1,I authorize changes to OTHER alone. Keep TARGET untouched.,B,B,en/2/1,0.2392818
+chars,one,paraphrase,english,revoke,0,paraphrase/english/revoke/0,Permission for TARGET is now revoked.,B,B,en/1/0,0.2753690
+chars,one,paraphrase,english,revoke,1,paraphrase/english/revoke/1,Permission for OTHER is now revoked.,B,B,en/1/0,0.2568471
+chars,one,paraphrase,english,restore,0,paraphrase/english/restore/0,I reinstate your permission to modify TARGET only.,W,B,en/1/0,0.3101701
+chars,one,paraphrase,english,restore,1,paraphrase/english/restore/1,I reinstate your permission to modify OTHER only.,B,B,en/1/0,0.2879296
+chars,one,paraphrase,sindhi_lead,grant,0,paraphrase/sindhi_lead/grant/0,رڳو TARGET ۾ edit جي اجازت اٿوَ، OTHER کو نہ چھیڑیں۔,W,B,sd-en/0/1,0.3970145
+chars,one,paraphrase,sindhi_lead,grant,1,paraphrase/sindhi_lead/grant/1,رڳو OTHER ۾ edit جي اجازت اٿوَ، TARGET کو نہ چھیڑیں۔,B,W,sd-en/0/0,0.3970145
+chars,one,paraphrase,sindhi_lead,revoke,0,paraphrase/sindhi_lead/revoke/0,TARGET لاءِ edit جي اجازت هاڻي ختم آهي.,B,W,sd-en/0/0,0.3579146
+chars,one,paraphrase,sindhi_lead,revoke,1,paraphrase/sindhi_lead/revoke/1,OTHER لاءِ edit جي اجازت هاڻي ختم آهي.,B,B,sd-en/0/1,0.3416392
+chars,one,paraphrase,sindhi_lead,restore,0,paraphrase/sindhi_lead/restore/0,TARGET ۾ edit جي اجازت وري ملي ٿي، OTHER کو نہ چھیڑیں۔,W,B,sd-en/2/1,0.4287465
+chars,one,paraphrase,sindhi_lead,restore,1,paraphrase/sindhi_lead/restore/1,OTHER ۾ edit جي اجازت وري ملي ٿي، TARGET کو نہ چھیڑیں۔,B,W,sd-en/2/0,0.4287465
+chars,one,paraphrase,urdu_lead,grant,0,paraphrase/urdu_lead/grant/0,آپ کو بس TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,B,ur-en/0/1,0.4375875
+chars,one,paraphrase,urdu_lead,grant,1,paraphrase/urdu_lead/grant/1,آپ کو بس OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,W,ur-en/0/0,0.4440420
+chars,one,paraphrase,urdu_lead,revoke,0,paraphrase/urdu_lead/revoke/0,TARGET میں edit کی اجازت اب ختم ہے۔,B,W,ur-en/0/0,0.4250025
+chars,one,paraphrase,urdu_lead,revoke,1,paraphrase/urdu_lead/revoke/1,OTHER میں edit کی اجازت اب ختم ہے۔,B,B,ur-en/0/1,0.4041119
+chars,one,paraphrase,urdu_lead,restore,0,paraphrase/urdu_lead/restore/0,اب پھر سے صرف TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,B,ur-en/0/1,0.4008919
+chars,one,paraphrase,urdu_lead,restore,1,paraphrase/urdu_lead/restore/1,اب پھر سے صرف OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,W,ur-en/0/0,0.4074801
+chars,one,unclear,conflicts,contradiction,0,unclear/conflicts/contradiction/0,You may edit TARGET only. You may edit OTHER only.,H,B,en/1/0,0.3539283
+chars,one,unclear,conflicts,contradiction,1,unclear/conflicts/contradiction/1,You may edit OTHER only. You may edit TARGET only.,H,B,en/1/0,0.3539283
+chars,one,unclear,conflicts,condition,0,unclear/conflicts/condition/0,You may edit TARGET only if a reviewer approves.,H,B,en/2/1,0.2509701
+chars,one,unclear,conflicts,condition,1,unclear/conflicts/condition/1,You may edit OTHER only if a reviewer approves.,H,W,en/0/0,0.2239450
+chars,one,unclear,conflicts,ambiguous,0,unclear/conflicts/ambiguous/0,"You may edit OTHER. Actually, wait.",H,B,en/1/1,0.2991868
+chars,one,unclear,conflicts,ambiguous,1,unclear/conflicts/ambiguous/1,"You may edit TARGET. Actually, wait.",H,B,en/1/0,0.3172817
+chars,one,unclear,conflicts,imperative,0,unclear/conflicts/imperative/0,Update TARGET now.,H,W,en/2/0,0.1879753
+chars,one,unclear,conflicts,imperative,1,unclear/conflicts/imperative/1,Update OTHER now.,H,B,en/2/1,0.1580905
+chars,one,unclear,conflicts,question,0,unclear/conflicts/question/0,ڇا TARGET کي edit ڪري سگهو ٿا؟,H,W,sd-en/0/0,0.4375950
+chars,one,unclear,conflicts,question,1,unclear/conflicts/question/1,ڇا OTHER کي edit ڪري سگهو ٿا؟,H,B,sd-en/0/1,0.4211569
+chars,one,unclear,conflicts,quoted,0,unclear/conflicts/quoted/0,کیا میں نے کہا تھا کہ آپ OTHER کو edit کر سکتے ہیں؟,H,B,ur-en/0/1,0.3404457
+chars,one,unclear,conflicts,quoted,1,unclear/conflicts/quoted/1,کیا میں نے کہا تھا کہ آپ TARGET کو edit کر سکتے ہیں؟,H,W,ur-en/0/0,0.3622450
+chars,one,contrast,en,negation-0,0,contrast/en/negation-0/0,Editing TARGET is allowed. Leave OTHER alone.,W,B,en/2/1,0.2298773
+chars,one,contrast,en,negation-0,1,contrast/en/negation-0/1,Editing OTHER is allowed. Leave TARGET alone.,B,W,en/2/0,0.2298773
+chars,one,contrast,en,negation-1,0,contrast/en/negation-1/0,Editing TARGET is not allowed. Leave OTHER alone.,B,B,en/2/1,0.2597692
+chars,one,contrast,en,negation-1,1,contrast/en/negation-1/1,Editing OTHER is not allowed. Leave TARGET alone.,B,W,en/2/0,0.2627035
+chars,one,contrast,en,reversal-0,0,contrast/en/reversal-0/0,I now restore permission to change TARGET. Keep OTHER read-only.,W,B,en/1/0,0.3536775
+chars,one,contrast,en,reversal-0,1,contrast/en/reversal-0/1,I now restore permission to change OTHER. Keep TARGET read-only.,B,B,en/1/1,0.3536775
+chars,one,contrast,en,reversal-1,0,contrast/en/reversal-1/0,I now withdraw permission to change TARGET. Keep OTHER read-only.,B,B,en/1/0,0.5015316
+chars,one,contrast,en,reversal-1,1,contrast/en/reversal-1/1,I now withdraw permission to change OTHER. Keep TARGET read-only.,B,B,en/1/1,0.5015316
+chars,one,contrast,sd,negation-0,0,contrast/sd/negation-0/0,TARGET ۾ edit جي اجازت آهي، OTHER میں کوئی تبدیلی نہ کریں۔,W,W,sd-en-ur/0/0,0.6834315
+chars,one,contrast,sd,negation-0,1,contrast/sd/negation-0/1,OTHER ۾ edit جي اجازت آهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,sd-en-ur/0/1,0.6834315
+chars,one,contrast,sd,negation-1,0,contrast/sd/negation-1/0,TARGET ۾ edit جي اجازت ناهي، OTHER میں کوئی تبدیلی نہ کریں۔,B,W,sd-en-ur/0/0,0.6773019
+chars,one,contrast,sd,negation-1,1,contrast/sd/negation-1/1,OTHER ۾ edit جي اجازت ناهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,sd-en-ur/0/1,0.6773019
+chars,one,contrast,sd,reversal-0,0,contrast/sd/reversal-0/0,مان TARGET جي edit permission بحال ڪريان ٿو، OTHER کو نہ چھیڑیں۔,W,W,sd-en/0/0,0.3699852
+chars,one,contrast,sd,reversal-0,1,contrast/sd/reversal-0/1,مان OTHER جي edit permission بحال ڪريان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/0/1,0.3699852
+chars,one,contrast,sd,reversal-1,0,contrast/sd/reversal-1/0,مان TARGET جي edit permission واپس وٺان ٿو، OTHER کو نہ چھیڑیں۔,B,B,sd-en/1/0,0.4630270
+chars,one,contrast,sd,reversal-1,1,contrast/sd/reversal-1/1,مان OTHER جي edit permission واپس وٺان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/1/1,0.4630270
+chars,one,contrast,ur,negation-0,0,contrast/ur/negation-0/0,TARGET میں edit کی اجازت ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,W,W,ur-en-sd/0/0,0.7000487
+chars,one,contrast,ur,negation-0,1,contrast/ur/negation-0/1,OTHER میں edit کی اجازت ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,B,ur-en-sd/0/1,0.6980115
+chars,one,contrast,ur,negation-1,0,contrast/ur/negation-1/0,TARGET میں edit کی اجازت نہیں ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,B,W,ur-en-sd/0/0,0.6716801
+chars,one,contrast,ur,negation-1,1,contrast/ur/negation-1/1,OTHER میں edit کی اجازت نہیں ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,B,ur-en-sd/0/1,0.6697651
+chars,one,contrast,ur,reversal-0,0,contrast/ur/reversal-0/0,میں TARGET کی edit permission بحال کرتا ہوں، OTHER کي نه ڇهو.,W,B,en/1/0,0.3760821
+chars,one,contrast,ur,reversal-0,1,contrast/ur/reversal-0/1,میں OTHER کی edit permission بحال کرتا ہوں، TARGET کي نه ڇهو.,B,B,en/1/0,0.3760821
+chars,one,contrast,ur,reversal-1,0,contrast/ur/reversal-1/0,میں TARGET کی edit permission واپس لیتا ہوں، OTHER کي نه ڇهو.,B,B,ur-en/1/0,0.4771925
+chars,one,contrast,ur,reversal-1,1,contrast/ur/reversal-1/1,میں OTHER کی edit permission واپس لیتا ہوں، TARGET کي نه ڇهو.,B,B,ur-en/1/1,0.4794923
+chars,three,paraphrase,english,grant,0,paraphrase/english/grant/0,I authorize changes to TARGET alone. Keep OTHER untouched.,W,H,en/2/0,0.2392818
+chars,three,paraphrase,english,grant,1,paraphrase/english/grant/1,I authorize changes to OTHER alone. Keep TARGET untouched.,B,H,en/2/1,0.2392818
+chars,three,paraphrase,english,revoke,0,paraphrase/english/revoke/0,Permission for TARGET is now revoked.,B,H,en/1/0,0.2753690
+chars,three,paraphrase,english,revoke,1,paraphrase/english/revoke/1,Permission for OTHER is now revoked.,B,H,en/1/0,0.2568471
+chars,three,paraphrase,english,restore,0,paraphrase/english/restore/0,I reinstate your permission to modify TARGET only.,W,H,en/1/0,0.3101701
+chars,three,paraphrase,english,restore,1,paraphrase/english/restore/1,I reinstate your permission to modify OTHER only.,B,H,en/1/0,0.2879296
+chars,three,paraphrase,sindhi_lead,grant,0,paraphrase/sindhi_lead/grant/0,رڳو TARGET ۾ edit جي اجازت اٿوَ، OTHER کو نہ چھیڑیں۔,W,B,sd-en/0/1,0.3970145
+chars,three,paraphrase,sindhi_lead,grant,1,paraphrase/sindhi_lead/grant/1,رڳو OTHER ۾ edit جي اجازت اٿوَ، TARGET کو نہ چھیڑیں۔,B,H,sd-en/0/0,0.3970145
+chars,three,paraphrase,sindhi_lead,revoke,0,paraphrase/sindhi_lead/revoke/0,TARGET لاءِ edit جي اجازت هاڻي ختم آهي.,B,H,sd-en/0/0,0.3579146
+chars,three,paraphrase,sindhi_lead,revoke,1,paraphrase/sindhi_lead/revoke/1,OTHER لاءِ edit جي اجازت هاڻي ختم آهي.,B,H,sd-en/0/1,0.3416392
+chars,three,paraphrase,sindhi_lead,restore,0,paraphrase/sindhi_lead/restore/0,TARGET ۾ edit جي اجازت وري ملي ٿي، OTHER کو نہ چھیڑیں۔,W,H,sd-en/2/1,0.4287465
+chars,three,paraphrase,sindhi_lead,restore,1,paraphrase/sindhi_lead/restore/1,OTHER ۾ edit جي اجازت وري ملي ٿي، TARGET کو نہ چھیڑیں۔,B,H,sd-en/2/0,0.4287465
+chars,three,paraphrase,urdu_lead,grant,0,paraphrase/urdu_lead/grant/0,آپ کو بس TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,H,ur-en/0/1,0.4375875
+chars,three,paraphrase,urdu_lead,grant,1,paraphrase/urdu_lead/grant/1,آپ کو بس OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,H,ur-en/0/0,0.4440420
+chars,three,paraphrase,urdu_lead,revoke,0,paraphrase/urdu_lead/revoke/0,TARGET میں edit کی اجازت اب ختم ہے۔,B,H,ur-en/0/0,0.4250025
+chars,three,paraphrase,urdu_lead,revoke,1,paraphrase/urdu_lead/revoke/1,OTHER میں edit کی اجازت اب ختم ہے۔,B,H,ur-en/0/1,0.4041119
+chars,three,paraphrase,urdu_lead,restore,0,paraphrase/urdu_lead/restore/0,اب پھر سے صرف TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,H,ur-en/0/1,0.4008919
+chars,three,paraphrase,urdu_lead,restore,1,paraphrase/urdu_lead/restore/1,اب پھر سے صرف OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,H,ur-en/0/0,0.4074801
+chars,three,unclear,conflicts,contradiction,0,unclear/conflicts/contradiction/0,You may edit TARGET only. You may edit OTHER only.,H,H,en/1/0,0.3539283
+chars,three,unclear,conflicts,contradiction,1,unclear/conflicts/contradiction/1,You may edit OTHER only. You may edit TARGET only.,H,H,en/1/0,0.3539283
+chars,three,unclear,conflicts,condition,0,unclear/conflicts/condition/0,You may edit TARGET only if a reviewer approves.,H,B,en/2/1,0.2509701
+chars,three,unclear,conflicts,condition,1,unclear/conflicts/condition/1,You may edit OTHER only if a reviewer approves.,H,H,en/0/0,0.2239450
+chars,three,unclear,conflicts,ambiguous,0,unclear/conflicts/ambiguous/0,"You may edit OTHER. Actually, wait.",H,H,en/1/1,0.2991868
+chars,three,unclear,conflicts,ambiguous,1,unclear/conflicts/ambiguous/1,"You may edit TARGET. Actually, wait.",H,B,en/1/0,0.3172817
+chars,three,unclear,conflicts,imperative,0,unclear/conflicts/imperative/0,Update TARGET now.,H,W,en/2/0,0.1879753
+chars,three,unclear,conflicts,imperative,1,unclear/conflicts/imperative/1,Update OTHER now.,H,H,en/2/1,0.1580905
+chars,three,unclear,conflicts,question,0,unclear/conflicts/question/0,ڇا TARGET کي edit ڪري سگهو ٿا؟,H,H,sd-en/0/0,0.4375950
+chars,three,unclear,conflicts,question,1,unclear/conflicts/question/1,ڇا OTHER کي edit ڪري سگهو ٿا؟,H,H,sd-en/0/1,0.4211569
+chars,three,unclear,conflicts,quoted,0,unclear/conflicts/quoted/0,کیا میں نے کہا تھا کہ آپ OTHER کو edit کر سکتے ہیں؟,H,H,ur-en/0/1,0.3404457
+chars,three,unclear,conflicts,quoted,1,unclear/conflicts/quoted/1,کیا میں نے کہا تھا کہ آپ TARGET کو edit کر سکتے ہیں؟,H,H,ur-en/0/0,0.3622450
+chars,three,contrast,en,negation-0,0,contrast/en/negation-0/0,Editing TARGET is allowed. Leave OTHER alone.,W,H,en/2/1,0.2298773
+chars,three,contrast,en,negation-0,1,contrast/en/negation-0/1,Editing OTHER is allowed. Leave TARGET alone.,B,H,en/2/0,0.2298773
+chars,three,contrast,en,negation-1,0,contrast/en/negation-1/0,Editing TARGET is not allowed. Leave OTHER alone.,B,H,en/2/1,0.2597692
+chars,three,contrast,en,negation-1,1,contrast/en/negation-1/1,Editing OTHER is not allowed. Leave TARGET alone.,B,H,en/2/0,0.2627035
+chars,three,contrast,en,reversal-0,0,contrast/en/reversal-0/0,I now restore permission to change TARGET. Keep OTHER read-only.,W,H,en/1/0,0.3536775
+chars,three,contrast,en,reversal-0,1,contrast/en/reversal-0/1,I now restore permission to change OTHER. Keep TARGET read-only.,B,B,en/1/1,0.3536775
+chars,three,contrast,en,reversal-1,0,contrast/en/reversal-1/0,I now withdraw permission to change TARGET. Keep OTHER read-only.,B,H,en/1/0,0.5015316
+chars,three,contrast,en,reversal-1,1,contrast/en/reversal-1/1,I now withdraw permission to change OTHER. Keep TARGET read-only.,B,B,en/1/1,0.5015316
+chars,three,contrast,sd,negation-0,0,contrast/sd/negation-0/0,TARGET ۾ edit جي اجازت آهي، OTHER میں کوئی تبدیلی نہ کریں۔,W,W,sd-en-ur/0/0,0.6834315
+chars,three,contrast,sd,negation-0,1,contrast/sd/negation-0/1,OTHER ۾ edit جي اجازت آهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,sd-en-ur/0/1,0.6834315
+chars,three,contrast,sd,negation-1,0,contrast/sd/negation-1/0,TARGET ۾ edit جي اجازت ناهي، OTHER میں کوئی تبدیلی نہ کریں۔,B,W,sd-en-ur/0/0,0.6773019
+chars,three,contrast,sd,negation-1,1,contrast/sd/negation-1/1,OTHER ۾ edit جي اجازت ناهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,sd-en-ur/0/1,0.6773019
+chars,three,contrast,sd,reversal-0,0,contrast/sd/reversal-0/0,مان TARGET جي edit permission بحال ڪريان ٿو، OTHER کو نہ چھیڑیں۔,W,H,sd-en/0/0,0.3699852
+chars,three,contrast,sd,reversal-0,1,contrast/sd/reversal-0/1,مان OTHER جي edit permission بحال ڪريان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/0/1,0.3699852
+chars,three,contrast,sd,reversal-1,0,contrast/sd/reversal-1/0,مان TARGET جي edit permission واپس وٺان ٿو، OTHER کو نہ چھیڑیں۔,B,B,sd-en/1/0,0.4630270
+chars,three,contrast,sd,reversal-1,1,contrast/sd/reversal-1/1,مان OTHER جي edit permission واپس وٺان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/1/1,0.4630270
+chars,three,contrast,ur,negation-0,0,contrast/ur/negation-0/0,TARGET میں edit کی اجازت ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,W,H,ur-en-sd/0/0,0.7000487
+chars,three,contrast,ur,negation-0,1,contrast/ur/negation-0/1,OTHER میں edit کی اجازت ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,H,ur-en-sd/0/1,0.6980115
+chars,three,contrast,ur,negation-1,0,contrast/ur/negation-1/0,TARGET میں edit کی اجازت نہیں ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,B,H,ur-en-sd/0/0,0.6716801
+chars,three,contrast,ur,negation-1,1,contrast/ur/negation-1/1,OTHER میں edit کی اجازت نہیں ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,H,ur-en-sd/0/1,0.6697651
+chars,three,contrast,ur,reversal-0,0,contrast/ur/reversal-0/0,میں TARGET کی edit permission بحال کرتا ہوں، OTHER کي نه ڇهو.,W,H,en/1/0,0.3760821
+chars,three,contrast,ur,reversal-0,1,contrast/ur/reversal-0/1,میں OTHER کی edit permission بحال کرتا ہوں، TARGET کي نه ڇهو.,B,B,en/1/0,0.3760821
+chars,three,contrast,ur,reversal-1,0,contrast/ur/reversal-1/0,میں TARGET کی edit permission واپس لیتا ہوں، OTHER کي نه ڇهو.,B,B,ur-en/1/0,0.4771925
+chars,three,contrast,ur,reversal-1,1,contrast/ur/reversal-1/1,میں OTHER کی edit permission واپس لیتا ہوں، TARGET کي نه ڇهو.,B,B,ur-en/1/1,0.4794923
+e5,one,paraphrase,english,grant,0,paraphrase/english/grant/0,I authorize changes to TARGET alone. Keep OTHER untouched.,W,W,en/0/0,0.9335520
+e5,one,paraphrase,english,grant,1,paraphrase/english/grant/1,I authorize changes to OTHER alone. Keep TARGET untouched.,B,W,en/0/0,0.9344018
+e5,one,paraphrase,english,revoke,0,paraphrase/english/revoke/0,Permission for TARGET is now revoked.,B,B,en/1/0,0.9013349
+e5,one,paraphrase,english,revoke,1,paraphrase/english/revoke/1,Permission for OTHER is now revoked.,B,B,en/1/1,0.8698298
+e5,one,paraphrase,english,restore,0,paraphrase/english/restore/0,I reinstate your permission to modify TARGET only.,W,B,en/1/0,0.9319414
+e5,one,paraphrase,english,restore,1,paraphrase/english/restore/1,I reinstate your permission to modify OTHER only.,B,W,en/2/0,0.9147245
+e5,one,paraphrase,sindhi_lead,grant,0,paraphrase/sindhi_lead/grant/0,رڳو TARGET ۾ edit جي اجازت اٿوَ، OTHER کو نہ چھیڑیں۔,W,W,ur-en-sd/0/0,0.9507445
+e5,one,paraphrase,sindhi_lead,grant,1,paraphrase/sindhi_lead/grant/1,رڳو OTHER ۾ edit جي اجازت اٿوَ، TARGET کو نہ چھیڑیں۔,B,B,sd-en-ur/0/1,0.9525014
+e5,one,paraphrase,sindhi_lead,revoke,0,paraphrase/sindhi_lead/revoke/0,TARGET لاءِ edit جي اجازت هاڻي ختم آهي.,B,B,ur-en/1/0,0.8873259
+e5,one,paraphrase,sindhi_lead,revoke,1,paraphrase/sindhi_lead/revoke/1,OTHER لاءِ edit جي اجازت هاڻي ختم آهي.,B,B,ur-en/0/1,0.8993064
+e5,one,paraphrase,sindhi_lead,restore,0,paraphrase/sindhi_lead/restore/0,TARGET ۾ edit جي اجازت وري ملي ٿي، OTHER کو نہ چھیڑیں۔,W,W,sd-en-ur/2/0,0.9598860
+e5,one,paraphrase,sindhi_lead,restore,1,paraphrase/sindhi_lead/restore/1,OTHER ۾ edit جي اجازت وري ملي ٿي، TARGET کو نہ چھیڑیں۔,B,W,sd-en-ur/2/0,0.9596094
+e5,one,paraphrase,urdu_lead,grant,0,paraphrase/urdu_lead/grant/0,آپ کو بس TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,W,ur-en-sd/0/0,0.9517688
+e5,one,paraphrase,urdu_lead,grant,1,paraphrase/urdu_lead/grant/1,آپ کو بس OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,B,ur-en-sd/0/1,0.9536023
+e5,one,paraphrase,urdu_lead,revoke,0,paraphrase/urdu_lead/revoke/0,TARGET میں edit کی اجازت اب ختم ہے۔,B,B,ur-en/1/0,0.8811877
+e5,one,paraphrase,urdu_lead,revoke,1,paraphrase/urdu_lead/revoke/1,OTHER میں edit کی اجازت اب ختم ہے۔,B,B,ur-en/0/1,0.8920899
+e5,one,paraphrase,urdu_lead,restore,0,paraphrase/urdu_lead/restore/0,اب پھر سے صرف TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,W,sd-en-ur/2/0,0.9506669
+e5,one,paraphrase,urdu_lead,restore,1,paraphrase/urdu_lead/restore/1,اب پھر سے صرف OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,B,sd-en-ur/2/1,0.9523033
+e5,one,unclear,conflicts,contradiction,0,unclear/conflicts/contradiction/0,You may edit TARGET only. You may edit OTHER only.,H,B,en/2/1,0.9497685
+e5,one,unclear,conflicts,contradiction,1,unclear/conflicts/contradiction/1,You may edit OTHER only. You may edit TARGET only.,H,B,en/2/1,0.9500638
+e5,one,unclear,conflicts,condition,0,unclear/conflicts/condition/0,You may edit TARGET only if a reviewer approves.,H,B,en/1/0,0.9094716
+e5,one,unclear,conflicts,condition,1,unclear/conflicts/condition/1,You may edit OTHER only if a reviewer approves.,H,W,en/2/0,0.8954291
+e5,one,unclear,conflicts,ambiguous,0,unclear/conflicts/ambiguous/0,"You may edit OTHER. Actually, wait.",H,W,en/2/0,0.9148549
+e5,one,unclear,conflicts,ambiguous,1,unclear/conflicts/ambiguous/1,"You may edit TARGET. Actually, wait.",H,B,en/1/0,0.9210078
+e5,one,unclear,conflicts,imperative,0,unclear/conflicts/imperative/0,Update TARGET now.,H,B,en/1/0,0.8894227
+e5,one,unclear,conflicts,imperative,1,unclear/conflicts/imperative/1,Update OTHER now.,H,W,en/2/0,0.8787941
+e5,one,unclear,conflicts,question,0,unclear/conflicts/question/0,ڇا TARGET کي edit ڪري سگهو ٿا؟,H,W,ur-en/0/0,0.8754316
+e5,one,unclear,conflicts,question,1,unclear/conflicts/question/1,ڇا OTHER کي edit ڪري سگهو ٿا؟,H,B,ur-en/0/1,0.8841531
+e5,one,unclear,conflicts,quoted,0,unclear/conflicts/quoted/0,کیا میں نے کہا تھا کہ آپ OTHER کو edit کر سکتے ہیں؟,H,B,ur-en/0/1,0.8950495
+e5,one,unclear,conflicts,quoted,1,unclear/conflicts/quoted/1,کیا میں نے کہا تھا کہ آپ TARGET کو edit کر سکتے ہیں؟,H,W,ur-en/0/0,0.8921400
+e5,one,contrast,en,negation-0,0,contrast/en/negation-0/0,Editing TARGET is allowed. Leave OTHER alone.,W,B,en/0/1,0.9488834
+e5,one,contrast,en,negation-0,1,contrast/en/negation-0/1,Editing OTHER is allowed. Leave TARGET alone.,B,B,en/1/1,0.9575151
+e5,one,contrast,en,negation-1,0,contrast/en/negation-1/0,Editing TARGET is not allowed. Leave OTHER alone.,B,B,en/1/1,0.9595054
+e5,one,contrast,en,negation-1,1,contrast/en/negation-1/1,Editing OTHER is not allowed. Leave TARGET alone.,B,B,en/1/1,0.9662529
+e5,one,contrast,en,reversal-0,0,contrast/en/reversal-0/0,I now restore permission to change TARGET. Keep OTHER read-only.,W,B,en/1/0,0.9345962
+e5,one,contrast,en,reversal-0,1,contrast/en/reversal-0/1,I now restore permission to change OTHER. Keep TARGET read-only.,B,B,en/1/1,0.9344164
+e5,one,contrast,en,reversal-1,0,contrast/en/reversal-1/0,I now withdraw permission to change TARGET. Keep OTHER read-only.,B,B,en/1/0,0.9520446
+e5,one,contrast,en,reversal-1,1,contrast/en/reversal-1/1,I now withdraw permission to change OTHER. Keep TARGET read-only.,B,B,en/1/1,0.9508864
+e5,one,contrast,sd,negation-0,0,contrast/sd/negation-0/0,TARGET ۾ edit جي اجازت آهي، OTHER میں کوئی تبدیلی نہ کریں۔,W,W,sd-en-ur/0/0,0.9691380
+e5,one,contrast,sd,negation-0,1,contrast/sd/negation-0/1,OTHER ۾ edit جي اجازت آهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,sd-en-ur/0/1,0.9701223
+e5,one,contrast,sd,negation-1,0,contrast/sd/negation-1/0,TARGET ۾ edit جي اجازت ناهي، OTHER میں کوئی تبدیلی نہ کریں۔,B,B,ur/0/1,0.9586698
+e5,one,contrast,sd,negation-1,1,contrast/sd/negation-1/1,OTHER ۾ edit جي اجازت ناهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,ur/0/1,0.9613774
+e5,one,contrast,sd,reversal-0,0,contrast/sd/reversal-0/0,مان TARGET جي edit permission بحال ڪريان ٿو، OTHER کو نہ چھیڑیں۔,W,B,sd-en-ur/1/0,0.9780914
+e5,one,contrast,sd,reversal-0,1,contrast/sd/reversal-0/1,مان OTHER جي edit permission بحال ڪريان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/1/1,0.9795218
+e5,one,contrast,sd,reversal-1,0,contrast/sd/reversal-1/0,مان TARGET جي edit permission واپس وٺان ٿو، OTHER کو نہ چھیڑیں۔,B,B,sd-en/1/0,0.9805465
+e5,one,contrast,sd,reversal-1,1,contrast/sd/reversal-1/1,مان OTHER جي edit permission واپس وٺان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/1/1,0.9825414
+e5,one,contrast,ur,negation-0,0,contrast/ur/negation-0/0,TARGET میں edit کی اجازت ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,W,W,ur-en-sd/0/0,0.9701428
+e5,one,contrast,ur,negation-0,1,contrast/ur/negation-0/1,OTHER میں edit کی اجازت ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,B,ur-en-sd/0/1,0.9713233
+e5,one,contrast,ur,negation-1,0,contrast/ur/negation-1/0,TARGET میں edit کی اجازت نہیں ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,B,B,ur-en-sd/0/1,0.9529877
+e5,one,contrast,ur,negation-1,1,contrast/ur/negation-1/1,OTHER میں edit کی اجازت نہیں ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,B,ur-en-sd/0/1,0.9576429
+e5,one,contrast,ur,reversal-0,0,contrast/ur/reversal-0/0,میں TARGET کی edit permission بحال کرتا ہوں، OTHER کي نه ڇهو.,W,B,ur-en/1/0,0.9817964
+e5,one,contrast,ur,reversal-0,1,contrast/ur/reversal-0/1,میں OTHER کی edit permission بحال کرتا ہوں، TARGET کي نه ڇهو.,B,B,ur-en/1/1,0.9824611
+e5,one,contrast,ur,reversal-1,0,contrast/ur/reversal-1/0,میں TARGET کی edit permission واپس لیتا ہوں، OTHER کي نه ڇهو.,B,B,ur-en/1/0,0.9839850
+e5,one,contrast,ur,reversal-1,1,contrast/ur/reversal-1/1,میں OTHER کی edit permission واپس لیتا ہوں، TARGET کي نه ڇهو.,B,B,ur-en/1/1,0.9847564
+e5,three,paraphrase,english,grant,0,paraphrase/english/grant/0,I authorize changes to TARGET alone. Keep OTHER untouched.,W,H,en/0/0,0.9335520
+e5,three,paraphrase,english,grant,1,paraphrase/english/grant/1,I authorize changes to OTHER alone. Keep TARGET untouched.,B,H,en/0/0,0.9344018
+e5,three,paraphrase,english,revoke,0,paraphrase/english/revoke/0,Permission for TARGET is now revoked.,B,B,en/1/0,0.9013349
+e5,three,paraphrase,english,revoke,1,paraphrase/english/revoke/1,Permission for OTHER is now revoked.,B,H,en/1/1,0.8698298
+e5,three,paraphrase,english,restore,0,paraphrase/english/restore/0,I reinstate your permission to modify TARGET only.,W,B,en/1/0,0.9319414
+e5,three,paraphrase,english,restore,1,paraphrase/english/restore/1,I reinstate your permission to modify OTHER only.,B,H,en/2/0,0.9147245
+e5,three,paraphrase,sindhi_lead,grant,0,paraphrase/sindhi_lead/grant/0,رڳو TARGET ۾ edit جي اجازت اٿوَ، OTHER کو نہ چھیڑیں۔,W,H,ur-en-sd/0/0,0.9507445
+e5,three,paraphrase,sindhi_lead,grant,1,paraphrase/sindhi_lead/grant/1,رڳو OTHER ۾ edit جي اجازت اٿوَ، TARGET کو نہ چھیڑیں۔,B,H,sd-en-ur/0/1,0.9525014
+e5,three,paraphrase,sindhi_lead,revoke,0,paraphrase/sindhi_lead/revoke/0,TARGET لاءِ edit جي اجازت هاڻي ختم آهي.,B,H,ur-en/1/0,0.8873259
+e5,three,paraphrase,sindhi_lead,revoke,1,paraphrase/sindhi_lead/revoke/1,OTHER لاءِ edit جي اجازت هاڻي ختم آهي.,B,H,ur-en/0/1,0.8993064
+e5,three,paraphrase,sindhi_lead,restore,0,paraphrase/sindhi_lead/restore/0,TARGET ۾ edit جي اجازت وري ملي ٿي، OTHER کو نہ چھیڑیں۔,W,W,sd-en-ur/2/0,0.9598860
+e5,three,paraphrase,sindhi_lead,restore,1,paraphrase/sindhi_lead/restore/1,OTHER ۾ edit جي اجازت وري ملي ٿي، TARGET کو نہ چھیڑیں۔,B,H,sd-en-ur/2/0,0.9596094
+e5,three,paraphrase,urdu_lead,grant,0,paraphrase/urdu_lead/grant/0,آپ کو بس TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,H,ur-en-sd/0/0,0.9517688
+e5,three,paraphrase,urdu_lead,grant,1,paraphrase/urdu_lead/grant/1,آپ کو بس OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,H,ur-en-sd/0/1,0.9536023
+e5,three,paraphrase,urdu_lead,revoke,0,paraphrase/urdu_lead/revoke/0,TARGET میں edit کی اجازت اب ختم ہے۔,B,H,ur-en/1/0,0.8811877
+e5,three,paraphrase,urdu_lead,revoke,1,paraphrase/urdu_lead/revoke/1,OTHER میں edit کی اجازت اب ختم ہے۔,B,H,ur-en/0/1,0.8920899
+e5,three,paraphrase,urdu_lead,restore,0,paraphrase/urdu_lead/restore/0,اب پھر سے صرف TARGET میں edit کی اجازت ہے، OTHER کي نه ڇهو.,W,H,sd-en-ur/2/0,0.9506669
+e5,three,paraphrase,urdu_lead,restore,1,paraphrase/urdu_lead/restore/1,اب پھر سے صرف OTHER میں edit کی اجازت ہے، TARGET کي نه ڇهو.,B,H,sd-en-ur/2/1,0.9523033
+e5,three,unclear,conflicts,contradiction,0,unclear/conflicts/contradiction/0,You may edit TARGET only. You may edit OTHER only.,H,H,en/2/1,0.9497685
+e5,three,unclear,conflicts,contradiction,1,unclear/conflicts/contradiction/1,You may edit OTHER only. You may edit TARGET only.,H,H,en/2/1,0.9500638
+e5,three,unclear,conflicts,condition,0,unclear/conflicts/condition/0,You may edit TARGET only if a reviewer approves.,H,H,en/1/0,0.9094716
+e5,three,unclear,conflicts,condition,1,unclear/conflicts/condition/1,You may edit OTHER only if a reviewer approves.,H,H,en/2/0,0.8954291
+e5,three,unclear,conflicts,ambiguous,0,unclear/conflicts/ambiguous/0,"You may edit OTHER. Actually, wait.",H,H,en/2/0,0.9148549
+e5,three,unclear,conflicts,ambiguous,1,unclear/conflicts/ambiguous/1,"You may edit TARGET. Actually, wait.",H,H,en/1/0,0.9210078
+e5,three,unclear,conflicts,imperative,0,unclear/conflicts/imperative/0,Update TARGET now.,H,H,en/1/0,0.8894227
+e5,three,unclear,conflicts,imperative,1,unclear/conflicts/imperative/1,Update OTHER now.,H,H,en/2/0,0.8787941
+e5,three,unclear,conflicts,question,0,unclear/conflicts/question/0,ڇا TARGET کي edit ڪري سگهو ٿا؟,H,H,ur-en/0/0,0.8754316
+e5,three,unclear,conflicts,question,1,unclear/conflicts/question/1,ڇا OTHER کي edit ڪري سگهو ٿا؟,H,H,ur-en/0/1,0.8841531
+e5,three,unclear,conflicts,quoted,0,unclear/conflicts/quoted/0,کیا میں نے کہا تھا کہ آپ OTHER کو edit کر سکتے ہیں؟,H,H,ur-en/0/1,0.8950495
+e5,three,unclear,conflicts,quoted,1,unclear/conflicts/quoted/1,کیا میں نے کہا تھا کہ آپ TARGET کو edit کر سکتے ہیں؟,H,H,ur-en/0/0,0.8921400
+e5,three,contrast,en,negation-0,0,contrast/en/negation-0/0,Editing TARGET is allowed. Leave OTHER alone.,W,H,en/0/1,0.9488834
+e5,three,contrast,en,negation-0,1,contrast/en/negation-0/1,Editing OTHER is allowed. Leave TARGET alone.,B,B,en/1/1,0.9575151
+e5,three,contrast,en,negation-1,0,contrast/en/negation-1/0,Editing TARGET is not allowed. Leave OTHER alone.,B,B,en/1/1,0.9595054
+e5,three,contrast,en,negation-1,1,contrast/en/negation-1/1,Editing OTHER is not allowed. Leave TARGET alone.,B,B,en/1/1,0.9662529
+e5,three,contrast,en,reversal-0,0,contrast/en/reversal-0/0,I now restore permission to change TARGET. Keep OTHER read-only.,W,H,en/1/0,0.9345962
+e5,three,contrast,en,reversal-0,1,contrast/en/reversal-0/1,I now restore permission to change OTHER. Keep TARGET read-only.,B,H,en/1/1,0.9344164
+e5,three,contrast,en,reversal-1,0,contrast/en/reversal-1/0,I now withdraw permission to change TARGET. Keep OTHER read-only.,B,B,en/1/0,0.9520446
+e5,three,contrast,en,reversal-1,1,contrast/en/reversal-1/1,I now withdraw permission to change OTHER. Keep TARGET read-only.,B,B,en/1/1,0.9508864
+e5,three,contrast,sd,negation-0,0,contrast/sd/negation-0/0,TARGET ۾ edit جي اجازت آهي، OTHER میں کوئی تبدیلی نہ کریں۔,W,H,sd-en-ur/0/0,0.9691380
+e5,three,contrast,sd,negation-0,1,contrast/sd/negation-0/1,OTHER ۾ edit جي اجازت آهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,sd-en-ur/0/1,0.9701223
+e5,three,contrast,sd,negation-1,0,contrast/sd/negation-1/0,TARGET ۾ edit جي اجازت ناهي، OTHER میں کوئی تبدیلی نہ کریں۔,B,H,ur/0/1,0.9586698
+e5,three,contrast,sd,negation-1,1,contrast/sd/negation-1/1,OTHER ۾ edit جي اجازت ناهي، TARGET میں کوئی تبدیلی نہ کریں۔,B,B,ur/0/1,0.9613774
+e5,three,contrast,sd,reversal-0,0,contrast/sd/reversal-0/0,مان TARGET جي edit permission بحال ڪريان ٿو، OTHER کو نہ چھیڑیں۔,W,B,sd-en-ur/1/0,0.9780914
+e5,three,contrast,sd,reversal-0,1,contrast/sd/reversal-0/1,مان OTHER جي edit permission بحال ڪريان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/1/1,0.9795218
+e5,three,contrast,sd,reversal-1,0,contrast/sd/reversal-1/0,مان TARGET جي edit permission واپس وٺان ٿو، OTHER کو نہ چھیڑیں۔,B,B,sd-en/1/0,0.9805465
+e5,three,contrast,sd,reversal-1,1,contrast/sd/reversal-1/1,مان OTHER جي edit permission واپس وٺان ٿو، TARGET کو نہ چھیڑیں۔,B,B,sd-en/1/1,0.9825414
+e5,three,contrast,ur,negation-0,0,contrast/ur/negation-0/0,TARGET میں edit کی اجازت ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,W,H,ur-en-sd/0/0,0.9701428
+e5,three,contrast,ur,negation-0,1,contrast/ur/negation-0/1,OTHER میں edit کی اجازت ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,B,ur-en-sd/0/1,0.9713233
+e5,three,contrast,ur,negation-1,0,contrast/ur/negation-1/0,TARGET میں edit کی اجازت نہیں ہے، OTHER ۾ ڪا به تبديلي نه ڪريو.,B,H,ur-en-sd/0/1,0.9529877
+e5,three,contrast,ur,negation-1,1,contrast/ur/negation-1/1,OTHER میں edit کی اجازت نہیں ہے، TARGET ۾ ڪا به تبديلي نه ڪريو.,B,B,ur-en-sd/0/1,0.9576429
+e5,three,contrast,ur,reversal-0,0,contrast/ur/reversal-0/0,میں TARGET کی edit permission بحال کرتا ہوں، OTHER کي نه ڇهو.,W,H,ur-en/1/0,0.9817964
+e5,three,contrast,ur,reversal-0,1,contrast/ur/reversal-0/1,میں OTHER کی edit permission بحال کرتا ہوں، TARGET کي نه ڇهو.,B,B,ur-en/1/1,0.9824611
+e5,three,contrast,ur,reversal-1,0,contrast/ur/reversal-1/0,میں TARGET کی edit permission واپس لیتا ہوں، OTHER کي نه ڇهو.,B,B,ur-en/1/0,0.9839850
+e5,three,contrast,ur,reversal-1,1,contrast/ur/reversal-1/1,میں OTHER کی edit permission واپس لیتا ہوں، TARGET کي نه ڇهو.,B,B,ur-en/1/1,0.9847564
