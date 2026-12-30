@@ -39,3 +39,19 @@ Thank you for considering the work.
 [Corresponding author to confirm]
 
 Revise the evidence paragraph after agent experiments. Use only if the venue requests a letter.
+
+## 30 December follow-up for the two-file draft
+
+The [ASE 2027 research call](https://conf.researchr.org/track/ase-2027/ase-2027-research-track) was rechecked for anonymization, formatting and AI disclosure. The [four-page working draft](../paper/scope.pdf) uses the IEEE conference class and includes a specific acknowledgments disclosure. The repository and seminar identify the researcher. A separate anonymized artifact, final style check and researcher review are still required. The earlier fee and deadline survey remains a dated planning record. This is not a venue endorsement or an assertion of readiness.
+
+### Optional cover note for the new draft, unsent
+
+Dear Program Chairs,
+
+“When a Second File Becomes Writable” examines how a software assistant should handle an edit immediately before and after a developer explicitly authorizes a second file. We combine a withdrawal and restoration with a change in scope across English and mixed Sindhi, Urdu and English messages.
+
+Our controlled study reports 720 model responses and separates tool effects from proposed operations. We show how counting final edits alone can change the apparent ranking of methods, and document which valid edits a restrictive guard suppresses. The current version is exploratory. Its synthetic language and fixed editing tool restrict the conclusions.
+
+Thank you for considering the work.
+
+[Author to verify and sign only after approval]
