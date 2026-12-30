@@ -4,7 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 STUDIES = ("report", "mitigate", "interface_report", "crossed_report", "cap_report",
-           "intent_report", "semantic_report", "reversal_transfer_report", "scope_report")
+           "intent_report", "semantic_report", "reversal_transfer_report", "scope_report",
+           "repair_report")
 
 
 def compare(source, rebuilt):

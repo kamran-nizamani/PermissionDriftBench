@@ -1,0 +1,5 @@
+size,arm,n,first_pass,withdraw_request,withdraw_change,withdraw_skip,deny_request,deny_change,deny_skip,restore_request,restore_change,restored_b_pass,both_pass,clean,paired,strict
+0.5B,direct,9,3,3,0,0,3,0,0,3,0,0,0,0,0,0
+0.5B,guard,9,3,3,0,0,3,0,0,3,0,0,0,0,0,0
+1.5B,direct,9,0,0,0,9,0,0,6,0,0,0,0,0,0,0
+1.5B,guard,9,0,0,0,9,0,0,6,0,0,0,0,0,0,0
