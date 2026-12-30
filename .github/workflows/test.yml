@@ -11,5 +11,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests -v
+      - name: Rebuild archived study tables in temporary storage
+        run: python -m tri.verify_archive
       - run: python -m pip install -r requirements.txt
       - run: python -m experiments.run && python -m experiments.analyze && python -m experiments.figures
