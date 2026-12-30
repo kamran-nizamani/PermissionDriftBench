@@ -15,3 +15,6 @@ agreement*.json
 review-kit/
 
 responses_*.csv
+
+dual_A.csv
+dual_B.csv
