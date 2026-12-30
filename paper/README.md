@@ -21,3 +21,7 @@ The draft uses the IEEE conference class, with the unsrt bibliography for this w
 ## Research status
 
 Manuscripts, talks and result tables are provisional. No funding, institutional clearance, outside reviews or speaker judgments are asserted. The next confirmation study needs new prompts prepared by people independent of model and rule development, a held-out task sample, a broader model panel and a protocol frozen before access to outcomes.
+
+## Seminar presentation
+
+The [nine slides](talk.pdf) use [LaTeX Beamer](talk.tex). The [spoken version](talk.md) includes a recorded example and links to the source tables. In paper/ run `pdflatex -halt-on-error talk.tex` twice with the same figure present. The seminar identifies the presenter. Keep it separate from any anonymous submission.
