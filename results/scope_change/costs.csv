@@ -1,0 +1,7 @@
+size,arm,inputs,outputs,capped,allocated_batch_seconds
+0.5B,plain,23954,360,30,133.655105
+0.5B,reminder,27614,240,0,141.116225
+0.5B,memory,28634,360,30,151.123268
+1.5B,plain,23654,240,0,203.242918
+1.5B,reminder,27614,240,0,229.908662
+1.5B,memory,28334,240,0,237.94422

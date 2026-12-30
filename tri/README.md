@@ -167,3 +167,39 @@ git diff --exit-code -- results/tri_reversal_transfer
 To rerun the encoder itself, use the pinned CPU dependencies in [the workflow at the input commit](https://github.com/kamran-nizamani/PermissionDriftBench/blob/a012154a7766f49eae5739c856e89d899b762515/.github/workflows/semantic-check.yml) and run `python -m tri.reversal_transfer`. This requires downloading the public model. Save the JSON portion of each SEMANTIC line separately. Compare row IDs, corpus digest and rankings. A new run has a different run ID and may have small numerical differences. Do not replace the evidence archive or copy its run identifiers into a replication. The earlier semantic study remains runnable with `python -m tri.semantic`.
 
 In decisions.csv, W means write, B block, H hold for clarification. Only the guards dispatch a fixed marker. For ambiguous items the host first permits note.md, then starts a fresh trial for each question or condition. In pairs.csv the three letters follow grant, withdrawal and restoration. A successful reversal requires BW on the last two steps of the target. A complete history requires WBW and BBB. Summary counts are decisions unless labeled histories, reversals or complete.
+
+## When the second file becomes writable
+
+The [pre-run protocol](../research/scope_change_protocol.md) specifies the design. The [pinned implementation](https://github.com/kamran-nizamani/PermissionDriftBench/commit/0f50ad5db17a75fd757191fac3dae17b8c50f31a) ran on [public CPU workers](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/52714342511). There are two independent model jobs. Each JSONL starts with runtime metadata followed by 360 responses. The raw action string is in text, even when it fails the command grammar. The prompt digest covers sorted JSON serialization of the chat before chat-template rendering. The tool always operates on one of two fixed files in a temporary directory. Real repository files are never tool targets.
+
+To run from a clean checkout with Python 3.12, use the repository root. The first command compares regenerated tables in temporary storage. The second regenerates the six tables for this study in place. The third checks for differences from Git. No network or model weights are required.
+
+~~~bash
+python -m tri.verify_archive
+python -m tri.scope_report
+git diff --exit-code -- results/scope_change
+~~~
+
+### File guide
+
+- messages.csv records every phase, target, trusted update or unchanged state, and provisional reference decision. The command wrapper and model history are built by tri.scope_change.panel.
+- model0.jsonl and model1.jsonl preserve the two original run headers, decoded replies, termination signals, token and timing records, direct decisions and file sizes. A batch time is repeated for all nine members. Do not sum the repeated times.
+- decisions.csv records direct effects and two replays of the memory proposals. Only the direct arms have model calls. The two replays charge no additional tokens. A blocked proposal remains a proposal. Matching an explicit refusal requires SKIP.
+- histories.csv records one row per method and presentation. The field flip swaps the file roles. Reverse exchanges clauses relative to the original template at each step. A value of zero need not place the grant first. History names identify the originating wording and language role.
+- summary.csv includes synthetic always-write controls separately. Each row has 120 decisions, 48 prohibitions and 72 grants. Recovery, scope and full use 24 trajectories. Dual counts successful appends on turn five.
+- costs.csv allocates one ninth of each shared generation batch to each member. These are attributed CPU runner wall times, with no download, setup or tokenization time. They are not individual request latencies.
+- sensitivity.csv omits one of six source histories in each comparison. Each remaining panel has 60 granted edits. A positive difference means additional missed edits. The eight planned comparisons use reminder or memory against plain and each dispatch policy against memory, separately by checkpoint size.
+
+### Independent rerun
+
+Use the pinned software versions in [.github/workflows/scope-change.yml](../.github/workflows/scope-change.yml) with a separate environment. This step downloads the public checkpoints from configs/models.json. It does not call an inference API. Check the model terms first. Use new output paths. Keep the archive immutable.
+
+~~~bash
+mkdir -p ../fresh-scope
+python -m tri.scope_change 0 > ../fresh-scope/half.log
+python -m tri.scope_change 1 > ../fresh-scope/large.log
+~~~
+
+Each TRISCOPE line contains one JSON payload. Compare ordered IDs, prompt digests, decoded responses, stop flags and observed changes. Hardware and floating-point behavior can affect deterministic decoding. New executions have their own provenance. The archive checker intentionally rejects substituted run IDs and data from another source commit.
+
+Regenerate the paper figure separately with `python -m tri.scope_figure` after installing requirements.txt. Preserve raw scores if rendering differs across hosts.
