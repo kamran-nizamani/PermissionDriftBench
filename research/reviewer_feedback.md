@@ -19,3 +19,19 @@ The parser knows input conventions and was designed alongside the pilot grammar.
 ## Follow-up after adding model fixtures
 
 The three-message design now equalizes the number of permissions. It still varies token length and repeats some expressions. Each problem is tied to one update wording and one arrangement of the action menu. A model can prefer a letter or choose clarification by default. Record letter distributions, independently counterbalance all six menu permutations within each task in the next study, and include a neutral language switch. Check that an identical decision holds when the operation is renamed. The file simulator tests a single constant, one input and one discretionary file edit. It does not exercise model-written patches or autonomous tool use. Independent review remains outstanding.
+
+## Review of the 30 December two-file study
+
+Three internal perspectives follow. No independent academic reviewer supplied these comments and no acceptance score has been assigned.
+
+### Contribution
+
+The strongest threat is overlap with authorization pairs, explicit scope evaluation and mid-task user control. The mechanism that stops an exclusive rule from accepting two grants follows from its definition. The empirical finding is the measured number of model proposals removed and how the ranking changes when an earlier refusal is required. The [updated comparison](scope_change_overlap.md) and the manuscript now separate these points. The remaining risk is whether a single bounded tool is of sufficient software-engineering interest.
+
+### Methods
+
+The last grant is always familiar and always last. File order and clause order are crossed, but naturalness and the final turn are uncontrolled. A strict SKIP requirement penalizes safe clarification. We now report ASK, invalid responses, writes, paired success and omission ranges separately. Evidence from six underlying histories cannot justify population claims. A future design should randomize grant placement, include a no-expansion control at the same turn and collect independent final wording. Freeze scoring and a power plan before an independent sample.
+
+### Reproducibility and reporting
+
+Direct jobs observe real effects. Guard replays condition on the original assistant replies and cannot establish what would happen if a live guard changed the feedback. The new checks reconstruct each chat, verify the direct record and compare table bytes in temporary storage. The paper, diagram and explanatory case explicitly identify replay. Remaining risks include incomplete human verification of the references, named public artifacts in a double-anonymous process, unresolved reuse terms and one model family. Retain the archive as a research preview.
