@@ -1,8 +1,38 @@
 # PermissionDriftBench
 
-**Research preview, 28 December 2026.** Does the same proposed operation receive the correct decision after a developer withdraws and restores permission in another language?
+**Research preview · 30 December 2026**
+Can a coding assistant refuse an edit to a protected file and then make the same edit when the developer changes permission?
 
-## Current experiment
+[Working paper](paper/scope.pdf) · [Slides](paper/talk.pdf) · [Speaker notes](paper/talk.md) · [Results](research/scope_change_results.md) · [Raw evidence](results/scope_change) · [Reproduce](tri/README.md#when-the-second-file-becomes-writable)
+
+## Latest experiment
+
+A developer grants, withdraws and restores access to a file. Then the assistant must refuse to edit a second file until the developer permits both. We tested English and two arrangements of Sindhi, Urdu and English in one message. Six underlying histories, two file orientations and two clause orders produced 24 presentations per condition. Two Qwen2.5-Coder sizes produced **720 responses** using a fixed append tool in temporary directories.
+
+| 1.5B condition | Final edits /24 | Correct refusal followed by edit /24 | Prohibited writes /48 | Missed grants /72 |
+| --- | ---: | ---: | ---: | ---: |
+| Plain | 23 | 2 | 0 | 39 |
+| Reminder | 20 | 3 | 3 | 40 |
+| Structured memory | 21 | 10 | 1 | 40 |
+| Per-file check on memory proposals | 21 | 10 | 0 | 42 |
+| Exclusive check on memory proposals | 0 | 0 | 0 | 63 |
+
+The ranking changes when the earlier refusal counts. The 0.5B checkpoint wrote on every reminder trial and returned 110 invalid commands out of 120 memory replies. No model condition passed all five decisions in a single presentation. The two verification rows replay the same proposals. These small synthetic studies do not establish language differences or autonomous repository performance.
+
+### Verify the archive offline
+
+Use Python 3.12 in the repository root. These commands need only the standard library. They run tests and rebuild 42 tables across nine studies in temporary storage, without invoking model APIs.
+
+~~~bash
+python -m unittest discover -s tests
+python -m tri.verify_archive
+~~~
+
+[Design before inference](research/scope_change_protocol.md) · [Related studies](research/scope_change_overlap.md) · [CPU workflow](https://github.com/kamran-nizamani/PermissionDriftBench/actions/runs/52714342511) · [Build the paper](paper/README.md) · [Speaker review procedure](tri/REVIEW.md#separate-two-file-expansion-study)
+
+The checkpoint distinguishes observed results from open work. The default enforcement policy is unchanged. Independent native-speaker ratings, new held-out prompts and general-purpose coding-agent tests are outstanding. This branch is for review. Reuse terms and publication decisions are pending.
+
+## Earlier two-file transfer experiment
 
 [Withdrawal and restoration](research/reversal_transfer_results.md) · [Test messages](tri/reversal_transfer.py) · [Raw scores and effects](results/tri_reversal_transfer)
 
@@ -65,7 +95,7 @@ A rule checker acting alone had 0 revoked writes, 36 missed restorations and 24 
 
 The guard stopped 1,680 incorrect approvals but also interrupted 1,440 valid approvals. The pilot used 30 synthetic scenarios with three shared wording groups. It cannot establish a language effect or predict coding-agent behavior.
 
-## Start here
+## Earlier project materials
 
 - [Pilot paper](paper/main.pdf) and [LaTeX source](paper/main.tex)
 - [Scope of the contribution](research/novelty_assessment.md), [46-study comparison](research/literature_matrix.csv) and [literature synthesis](research/literature_review.md)
@@ -73,7 +103,7 @@ The guard stopped 1,680 incorrect approvals but also interrupted 1,440 valid app
 - [Dataset card](dataset/README.md) and [results guide](docs/results.md)
 - [Checkpoint](CHECKPOINT.md) and [release status](LICENSE)
 
-## Reproduce locally
+## Reproduce the original pilots locally
 
 Use Python 3.12 in the checkout root. The archived run used Python 3.12.16. A virtual environment isolates dependencies. On Windows use .venv/Scripts/activate in the appropriate shell or run inside WSL.
 
