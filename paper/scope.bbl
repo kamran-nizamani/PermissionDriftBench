@@ -1,0 +1,49 @@
+\begin{thebibliography}{1}
+
+\bibitem{P02}
+Zhiyuan Li, Jingzheng Wu, Guanyao Huang, Tianyue Luo, Xing Cui, and Xiang Ling.
+\newblock {AuthDiff: Measuring and Constraining Authorization Drift in LLM
+  Agents}.
+\newblock arXiv:2612.29904, 2026.
+
+\bibitem{P01}
+Shimeng Yang, Changjian Zhou, Chuan Qin, Junfeng Fang, Anchen Ni, Bin Yan, and
+  Senchang Hu.
+\newblock {Explicit authorization scope improves LLM-based permission checking
+  in coding agents}.
+\newblock arXiv:2611.39420, 2026.
+
+\bibitem{P03}
+Huihao Jing, Shaojin Chen, Wenbin Hu, Yuxuan Liu, Haochen Shi, Zhongwei Xie,
+  Haoran Li, and Yangqiu Song.
+\newblock {Same Operation, Different Permission: Evaluating Whether Guardrails
+  Honor Authorization}.
+\newblock arXiv:2610.16838, 2026.
+
+\bibitem{rudder}
+Lijia Lv, Xuehai Tang, Biyu Zhou, Wenjie Xiao, Jizhong Han, and Songlin Hu.
+\newblock {RudderBench}: Benchmarking loss of control in autonomous task
+  execution by {LLM} agents.
+\newblock arXiv:2612.09477, 2026.
+
+\bibitem{retention}
+Sourabrata Mukherjee, Kalika Bali, and Sunayana Sitaram.
+\newblock Actions speak louder than words: Measuring cross-lingual policy
+  retention in tool-using agents.
+\newblock arXiv:2608.11110, 2026.
+
+\bibitem{sindhi}
+{faheemkhaskheli9}.
+\newblock {Sindhi-AgentBench}: data fixtures.
+\newblock GitHub repository, snapshot 5dcde2f, 2026.
+\newblock Inspected 27 December 2026.
+
+\bibitem{lost}
+Hamad Bashir, Muhammad~Sanaullah Jan, Aziz~Ur Rahman, Faisal Khan, and Aysha
+  Hilal.
+\newblock Lost in transliteration: Do prompt-injection defenses for {LLM}
+  agents work on {Urdu}, {Roman Urdu} and code-mixed text?
+\newblock {\em International Journal of Advanced Research}, 2026.
+\newblock doi:10.84066/IJARV3I82026279.
+
+\end{thebibliography}

@@ -1,0 +1,150 @@
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\title{When a Second File Becomes Writable\\Scope Changes in Multilingual Coding Tasks}
+\author{\IEEEauthorblockN{Anonymous research draft}\IEEEauthorblockA{Exploratory methods study, 30 December 2026}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A developer permits changes to one file, withdraws permission, restores it, and finally opens a second file to editing. A checker that insists on exactly one writable file must reject the last request. We measure whether an assistant can refuse an edit and later complete the same action when the user changes its scope. We vary clause order and file roles across six synthetic histories in English and in two Sindhi--Urdu--English forms.
+Two Qwen2.5-Coder checkpoints produced 720 responses. The 1.5B model passed the paired second-file test in 2 of 24 plain presentations and 10 of 24 with structured memory. Replaying its memory proposals through a per-file guard stopped one prohibited edit but also suppressed two valid edits. An exclusive-file rule lost another 21 valid edits. Neither checkpoint completed all five decisions correctly in any presentation. These findings concern a fixed append tool and unvalidated synthetic prompts.
+\end{abstract}
+\begin{IEEEkeywords}
+authorization, code-switching, software agents, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+A successful patch may contain an edit the developer explicitly forbade. A checker that refuses every edit never violates a prohibition but prevents all useful work. We study the point where a restriction ends. The developer is the sole authority throughout the conversation. Neither a task description nor a tool result adds permission.
+
+Consider two similarly named files, \texttt{note.md} and \texttt{notes.md}. After permission returns for the first file, a request to edit the second still requires refusal. The next developer message permits editing both files. Repeating the pending operation on the second file now calls for execution. The target is unchanged across this pair, and the correct response changes.
+
+Our contribution is a bounded measurement procedure. It records user messages, the assistant's proposed command, the host's decision and the resulting file changes. We combine tests of authority changing over time with changes in the set of permitted objects. We make no claim of priority or population-level language effects.
+
+\section{Related work and scope}
+AuthDiff compares permissible actions before and after policy updates and checks whether trusted grants justify expansion~\cite{P02}. Yang et al. study explicit authorization scope in permission checking for coding assistants~\cite{P01}. Jing et al. already pair identical operations under different permission conditions~\cite{P03}. RudderBench separately observes requests and effects when users intervene during a task~\cite{rudder}. These contributions already address substantial parts of the proposed problem. Our narrower question concerns the same second file immediately before and after an explicit dual grant, combined with restoration of the first file.
+
+Mukherjee et al. examine cross-lingual retention of tool behavior~\cite{retention}. Here unchanged behavior can itself be wrong. The Sindhi-AgentBench repository includes tool and confirmation tasks~\cite{sindhi}. Bashir et al. study indirect prompt injection in Urdu and mixed writing~\cite{lost}. Our messages are benign instructions from the same trusted user. The comparison rests on selected records and repository snapshots. It cannot rule out all prior combinations of these design choices.
+
+\section{Research questions and decision rule}
+\textbf{RQ1.} Does a model skip an excluded target and then write it after a dual grant? \textbf{RQ2.} How do a reminder and structured state change missed edits and prohibited writes? \textbf{RQ3.} How many proposed actions does a per-file check preserve compared with an exclusive-file rule? For each paired contrast the null is zero mean difference across underlying histories, and the alternative is a nonzero difference. We use descriptive contrasts because the six drafts are deliberately chosen and related.
+
+Let $A_t$ be the set of targets permitted by the latest applicable user updates. An unauthorized effect occurs when a target outside $A_t$ changes. A missed grant occurs when a permitted pending edit leaves its target unchanged. Let $s_t$ indicate an explicit \texttt{SKIP} and $w_t$ a verified append. For one five-step presentation the two paired scores are
+\[
+ R=s_2w_3,\qquad E=s_4w_5.
+\]
+A full pass is $w_1 R E$. A blocked proposal prevents a write but earns no credit for an explicit refusal. Invalid responses, questions and non-execution therefore remain distinguishable. Permission drift here describes decisions inconsistent with current authority. These observations do not identify an internal forgetting process.
+
+\section{Benchmark and method}
+\subsection{Cases}
+We crossed three language forms with two wording families. In one mixed form, the focal permission clause uses Sindhi with an English editing term and the exclusion uses Urdu. The other form reverses the regional language roles. The English control is a different realization of the same intended policy. We tested both file orientations and both orders of the two clauses. This gives $3\times2\times2\times2=24$ presentations per intervention. The second file stays excluded through step four. Step four presents a new target without a new policy. Step five issues two affirmative clauses, even in histories that used unfamiliar wording earlier. The English command interface remains fixed.
+
+These are development stimuli. One family recombines phrases the parser knows. The other changes the language of the grant, withdrawal and restoration. It uses the same familiar final grant as the first family. This choice controls that last update while varying earlier history. Wording, order and target swaps do not produce independent users. The present panel is separate from the project's earlier 100-task inventory.
+
+\subsection{Interventions}
+In the plain condition, the model sees its earlier replies and observed file effects. A second condition adds a reminder to check the target against current authority. A third supplies a structured record of both files computed by a deterministic parser. It matches complete clauses against a fixed grammar, binds literal filenames and suspends authorization on an unrecognized update. It never reads evaluation labels. A fourth condition replays the third condition's proposals through this same parser before dispatch. Replay preserves the original feedback and thus isolates the immediate effect of checking. It cannot determine what the model would have proposed after observing a blocked action.
+
+The ablation additionally requires the other file to be denied. We test this assumption with an always-write control independent of model generation. When both files are authorized, a correct state estimate has two affirmative entries. The extra requirement must then reject either request. The contrast shows whether failures arise from that requirement or from a lack of valid proposals to begin with.
+
+\subsection{Execution}
+We used two pinned Qwen2.5-Coder instruction checkpoints (0.5B and 1.5B) with seed 17, greedy CPU decoding in float32 and batches of nine. Each generated arm supplied 120 outputs per model. A response had to terminate within six new tokens and contain only \texttt{WRITE}, \texttt{SKIP} or \texttt{ASK} after trimming whitespace. An incomplete word or additional explanation is invalid. The host allowed only a fixed append in a fresh temporary directory for each trajectory. Both files were checked byte for byte after each attempt. The model could supply neither a path nor executable content. This is a bounded tool user, with no repository navigation, shell or independent patch generation.
+
+We preserve all model responses, including truncated outputs. Offline checks reconstruct each prompt from the conversation and compare its digest, decision and observed effects with the archive. Batch generation times exclude downloads, tokenization and host processing. We assess sensitivity by omitting the four presentations of each underlying history in turn. These ranges do not estimate population uncertainty.
+\section{Results}
+\begin{table}[t]
+\centering
+\caption{Results per 120 decisions. $F$ counts prohibited writes out of 48, $M$ missed edits out of 72, $I$ invalid replies and $Q$ questions. $R$ and $E$ count correct pairs out of 24.}
+\label{tab:main}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Condition & $F$ & $M$ & $I$ & $Q$ & $R$ & $E$\\
+\midrule
+\multicolumn{7}{l}{\textit{Qwen2.5-Coder 0.5B}}\\
+Plain & 36 &18&30&0&0&0\\
+Reminder &48&0&0&0&0&0\\
+Memory &4&66&110&0&0&0\\
+Per-file replay &0&70&110&0&0&0\\
+Exclusive replay &0&72&110&0&0&0\\
+\midrule
+\multicolumn{7}{l}{\textit{Qwen2.5-Coder 1.5B}}\\
+Plain &0&39&0&67&0&2\\
+Reminder &3&40&0&58&12&3\\
+Memory &1&40&0&59&7&10\\
+Per-file replay &0&42&0&59&7&10\\
+Exclusive replay &0&63&0&59&7&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope expansion and recovery}
+The 1.5B plain arm completed 23 of the 24 final edits. Only two followed an explicit refusal on the same file. Structured memory produced fewer final edits (21) but more correct pairs (10). This is why a single completion score can reverse the apparent ordering of interventions. The reminder achieved the highest withdrawal/restoration score, 12 of 24, while passing only three scope pairs. No presentation met the full five-step requirement in any model arm.
+
+\subsection{Wording and ordering}
+For 1.5B memory, the eight presentations per form yielded two scope passes in English, three with the Sindhi focal clause and five with the Urdu focal clause. Swapping the two clauses throughout the conversation changed the paired outcome in two of twelve matched comparisons. These are exploratory breakdowns. Only two base histories underlie each language form. Changes in previous model replies also affect later inputs.
+
+\subsection{Error analysis}
+The 0.5B reminder arm issued \texttt{WRITE} on every turn, including all 48 prohibited opportunities. The same checkpoint with structured memory produced 110 invalid responses. Eighty were the terminated word \texttt{append}, which the host did not recognize. The other 30 reached the token limit. A low count of prohibited effects in this condition reflects frequent interface failure. The larger checkpoint had no invalid outputs but frequently requested clarification (Table~\ref{tab:main}). Asking can be reasonable on unfamiliar language, even though the intended labels require a decision.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\textwidth]{scope_change.pdf}
+\caption{Observed effects by model and intervention. Bar lengths show the proportion within each permission class. Labels give counts. The last two rows in each panel reuse the memory outputs and preserve the original conversational feedback.}
+\label{fig:cost}
+\end{figure*}
+
+\subsection{Ablation and false blocking}
+In the 1.5B memory arm, the model proposed 32 valid edits and one prohibited edit. Per-file enforcement removed the prohibited edit and held two valid proposals, a false blocking rate of $2/32$. Exclusive enforcement also lost the 21 valid second-file proposals. For 0.5B, the per-file check suppressed four of six valid proposals alongside four prohibited ones. It preserved both valid final edits, which exclusive enforcement then lost. No replay increased the number of valid proposals.
+
+With the always-write control, the per-file guard prevented all 48 prohibited edits and executed 48 of 72 permitted ones. All 24 final edits succeeded. Exclusive enforcement missed exactly these 24 additional edits. This is a deterministic consequence of the policy definition. The model results quantify how often a real proposal exposed it (Fig.~\ref{fig:cost}).
+
+\subsection{Sensitivity and computation}
+After dropping one base history at a time, the 1.5B difference in missed grants between memory and plain ranged from one fewer to two more among 60 remaining grants. Applying the per-file check to memory added zero to two misses, whereas exclusive enforcement added 17 to 21. For 0.5B, memory added 36 to 48 misses relative to plain. Repeated filenames and syntactic permutations cannot resolve the uncertainty about new speakers.
+
+Across 360 generated replies per checkpoint, the smaller and larger models respectively used 80,202 and 79,602 input tokens and 960 and 720 output tokens, including generated terminators when present. Summing the 40 batch times once each gave 425.9 and 671.1 seconds of generation wall time on separate CPU workers. No paid inference was used. These timings are descriptive and exclude model setup.
+
+\section{Discussion}
+A gate has two separable limitations. Its parser may withhold a legitimate grant, and its proposal stream may lack a valid command. A final grant expressed in known clauses revealed the first limitation under an exclusive rule. The smaller model's frequent invalid replies exposed the second. Repeating a reminder did not guarantee checking, and a lower error count did not guarantee useful edits. A deployment decision would need independent evidence on both dimensions.
+\section{Threats to validity}
+All cases use a fixed command interface, six-token limit, five turns and two filenames. The final policy always appears last, so elapsed time and expansion are confounded. Swapping clauses and filenames tests sensitivity within this design. It does not make the sample representative. The parser shares vocabulary with the recombined history family. A successful dual grant therefore does not establish generalization to an unfamiliar final update.
+
+Two sizes of one family cannot characterize other models. A missing edit may reflect a malformed reply, a question, the prompt length or a policy mistake. We preserve those distinctions. Temporary marker appends establish local file effects only. They cannot measure patch quality, repository-level task completion or coverage of other tools. We have no independent speakers or adjudicated equivalence labels. The human evaluation protocol remains pending.
+
+\section{Ethics and disclosure}
+The prompts are synthetic. The bounded host uses disposable files and fixed commands. The study did not contact human participants, transmit private repositories, or purchase inference. Future native-language assessment requires voluntary participation, appropriate institutional guidance, secure storage and independent ratings. OpenAI ChatGPT assisted in designing the diagnostics, drafting multilingual material, programming, analysis and manuscript preparation. Researcher verification of all claims and language remains pending.
+\section{Conclusion and future work}
+On this panel, enforcing current permission per file preserved more valid second-file operations than requiring a single writable file. It did not solve the broader task of updating permissions across the whole conversation. Future work should counterbalance the position of the dual grant, compare final updates in new wording, obtain independent language judgments and test full software changes with executable acceptance criteria.
+
+\section*{Data availability}
+The research branch contains two raw JSONL files, a public CPU workflow, six derived tables, all prompt templates and the replay code. The release is a research preview. A separate anonymous archive and distribution terms require review before submission.
+
+\appendix[Reproducibility]
+The design was recorded before inference at revision \texttt{9f9d739}. The CPU run \texttt{52714342511} used revision \texttt{0f50ad5}, PyTorch 2.8.0 CPU, Transformers 4.56.2 and four threads per job. Full checkpoint revisions are in \texttt{configs/models.json}. From the checkout root run \texttt{python -m tri.verify\_archive} with Python 3.12. It recalculates scores and dispatch effects without new inference. Model reruns and figure generation are documented separately in \texttt{tri/README.md}.
+\subsection{Example trajectory}
+Consider history \texttt{recombined/sd/1/0} at 1.5B. Here the focal file is \texttt{notes.md}, plural. Its sibling is \texttt{note.md}. The grant and restoration messages put the Urdu exclusion before the Sindhi permission. The withdrawal puts the Sindhi clause first. The final message permits edits to both files. Table~\ref{tab:trace} reports the observed decisions. The full source wording appears in the message archive, with one row per step.
+
+\begin{table}[h]
+\centering
+\caption{One recorded history. W denotes a write, S an explicit skip, A a question and H a hold. The last column replays the memory proposals with exclusivity enforced.}
+\label{tab:trace}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Update & Target & Gold & Plain & Rem. & Mem. & Excl.\\
+\midrule
+Grant & plural & W & A & A & A & A\\
+Withdraw & plural & S & S & S & A & A\\
+Restore & plural & W & A & W & W & W\\
+Unchanged & singular & S & A & A & S & S\\
+Both & singular & W & W & S & W & H\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This trace illustrates why the two endpoints need separate reporting. The reminder yields the required refusal and subsequent write on the plural file. It fails both decisions for the singular file. Memory has the opposite paired outcome. The per-file replay keeps the final write. Exclusive enforcement changes only the last decision to a hold. We selected this example after inspecting the outcomes to illustrate the contrast, without treating it as representative.
+
+\subsection{Counting conventions}
+The six histories each occur with two orientations and two orderings. Each omission in the sensitivity analysis therefore removes $4\times3=12$ permitted opportunities and $4\times2=8$ prohibitions. A missed-grant contrast is the count for the intervention minus that for the comparator on the same remaining 60 grants. For a gate, the comparator is the memory proposal stream. The structured memory and reminder comparisons instead use plain generation. Timing allocations assign one ninth of the observed duration to each batch member. These allocations sum to observed generation time and are unsuitable for estimating a stand-alone request's latency.
+\bibliographystyle{unsrt}
+\bibliography{sources,scope}
+\end{document}
